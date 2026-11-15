@@ -11,11 +11,11 @@
 #   方式 2  srun --mpi=pmix   —— 由 srun 直接起 rank，每个 rank 就是一个 Slurm 任务。
 # 两种方式设置的"我是第几个"变量名与 torchrun 不同，由 mpi_env.sh 翻译成 RANK / WORLD_SIZE / LOCAL_RANK，
 # 再交给 allreduce_bench.py。下面逐段说明两种方式运行时，系统（Slurm、Open MPI）各自做了什么。
-# 概念与原理见 basic-concepts.md 第 3、4 节；与 project2 / project2-1 相同的部分：申请 GPU、NCCL 设置、MASTER_ADDR 的算法。
+# 概念与原理见 basic-concepts.md 第 2、4 节；与 project2 / project2-1 相同的部分：申请 GPU、NCCL 设置、MASTER_ADDR 的算法。
 # =====================================================================
 
 # ---------------------------------------------------------------------
-# 一、提交时：Slurm 做了什么（对 sbatch 作业都一样，详见 basic-concepts.md 第 3.3 节）
+# 一、提交时：Slurm 做了什么（对 sbatch 作业都一样，详见 basic-concepts.md 第 2.3 节）
 #   sbatch 把本脚本和下面的 #SBATCH 资源申请交给 head 上的 slurmctld，作业进入队列（PENDING）；
 #   调度器在 gpu 分区挑出满足条件的节点后，作业变 RUNNING，并在**第一个节点**上执行本脚本。
 #   这时 Slurm 里只有一个"批处理 step"（sacct 里的 .batch），本脚本里的命令都跑在这个 step 里。

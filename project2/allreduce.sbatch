@@ -6,7 +6,7 @@
 # 一般由 run_all.sh 调用（它依次提交 N=1、2、3）。
 #
 # 与 project1/allreduce.sbatch（CPU 版）的差别：分区、GPU 申请、通信库的环境变量、srun 的选项。
-# sbatch / srun 的分工、SLURM_* 变量的含义见 basic-concepts.md 第 3 节，这里不再重复。
+# sbatch / srun 的分工、SLURM_* 变量的含义见 basic-concepts.md 第 2 节，这里不再重复。
 # =====================================================================
 
 #SBATCH --job-name=allreduce-gpu
@@ -54,5 +54,5 @@ export OMP_NUM_THREADS=8        # 与上面 --cpus-per-task=8 一致
 #                          但这里显式写出，不依赖继承规则：漏了的话进程会看不到 GPU。
 #   --kill-on-bad-exit=1   任何一个进程以非 0 退出，立刻终止其余进程。默认是不杀的：
 #                          一个 rank 崩了，其余 rank 可能一直等它，直到 10 分钟的初始化/通信超时
-#                          （见 basic-concepts.md 第 2.1、2.4 节）。
+#                          （见 basic-concepts.md 第 3.1、3.4 节）。
 srun --gpus-per-node=1 --kill-on-bad-exit=1 python3 allreduce_bench.py

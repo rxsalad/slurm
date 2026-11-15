@@ -3,7 +3,7 @@
 在自建 Slurm 集群 `rs-nyc2-hpc` 的 CPU 节点上，用 PyTorch `torch.distributed`（gloo，TCP）测 `all_reduce` 的耗时与带宽：节点数 1、2、3，张量大小 1、2、4 GiB。在 Host（集群 head，`ssh hpc`，`rshue` 身份）上用 `sbatch` 提交，作业在计算节点上跑。
 
 - **状态**：2026-11-15 运行成功。首次运行（作业 75/76/77）因计算节点缺 `scontrol` / `srun` 失败，补装 `slurm-client` 后重跑（作业 80/81/82）全部 `COMPLETED`，结果见[第 8 节](#s8)。
-- **相关文档**：集群与软件环境见 `basic-3-8vcpu-3-h100.md`；Slurm 原理见 `basic-3-8vcpu-3-h100-concepts.md`；gloo 的网卡坑见 `basic-concepts.md` 第 1.2 节；sbatch / srun / 环境变量的概念见其第 3 节。
+- **相关文档**：集群与软件环境见 `basic-3-8vcpu-3-h100.md`；Slurm 原理见 `basic-3-8vcpu-3-h100-concepts.md`；gloo 的网卡坑见 `basic-concepts.md` 第 1.2 节；sbatch / srun / 环境变量的概念见其第 2 节。
 - **文件位置**：源文件在 nuc 的 `/home/ubuntu/work/slurm/project1/`，运行副本在 hpc 的 `/mnt/rs-nyc2-slurm/rshue/project1/`（计算节点只读得到 NFS）。改源文件后必须同步到 hpc、运行产生的日志要取回 nuc，见[第 10 节](#s10)。
 
 ## 目录 <a id="toc"></a>
@@ -14,7 +14,7 @@
 | [2](#s2) | 快速开始 | 拷贝、提交、看结果 |
 | [3](#s3) | 测试程序 `allreduce_bench.py` | 它怎么测、怎么算 |
 | [4](#s4) | 作业脚本 `allreduce.sbatch` | 资源申请、`MASTER_ADDR`、环境变量、提交的那一行 |
-| [5](#s5) | 关键概念与日志 | 概念索引（正文在 `basic-concepts.md` 第 3 节）；日志一个作业一个文件 |
+| [5](#s5) | 关键概念与日志 | 概念索引（正文在 `basic-concepts.md` 第 2 节）；日志一个作业一个文件 |
 | [6](#s6) | 查看作业状态与结果 | `squeue` / `sacct` / 日志怎么看、怎么判断成败 |
 | [7](#s7) | 首次运行失败与修复 | 作业 75/76/77 的原因与补救 |
 | [8](#s8) | 运行结果 | 作业 80/81/82 的数据与观察 |
@@ -68,7 +68,7 @@ sacct -j <作业号> -X -o JobID,State,Elapsed,NodeList,ExitCode   # 结束后�
 
 | 步骤 | 做法 | 为什么 |
 |---|---|---|
-| rank / world | 读 `SLURM_PROCID`、`SLURM_NTASKS` | 由 `srun` 注入，每个进程各不相同（`basic-concepts.md` 第 3.4 节） |
+| rank / world | 读 `SLURM_PROCID`、`SLURM_NTASKS` | 由 `srun` 注入，每个进程各不相同（`basic-concepts.md` 第 2.4 节） |
 | 初始化 | `init_process_group("gloo", init_method="tcp://MASTER_ADDR:MASTER_PORT")`，超时 10 分钟 | rank 0 在该地址监听，其余 rank 连过来，之后 gloo 两两建立 TCP 连接 |
 | buffer | 只按最大大小（4 GiB）分配一块 float32，较小的大小取前缀视图 | 避免反复分配几 GiB 内存 |
 | 填充 | 每轮 `x.fill_(rank + 1)`，在计时之外 | `all_reduce` 是就地求和，上一轮结果会污染下一轮 |
@@ -141,7 +141,7 @@ prev=$(sbatch --parsable ${prev:+--dependency=afterany:$prev} -N $n allreduce.sb
 
 ### 4.4 提交之后，Slurm 做了什么
 
-作业从提交到结束的 7 个阶段（入队、分配资源、在第一个节点运行脚本、`srun` 启动 step、清理）见 `basic-concepts.md` 第 3.3 节；`srun` 启动任务的细节见第 3.6 节。本文第 6 节教怎么用 `squeue` / `sacct` 看到这些阶段。
+作业从提交到结束的 7 个阶段（入队、分配资源、在第一个节点运行脚本、`srun` 启动 step、清理）见 `basic-concepts.md` 第 2.3 节；`srun` 启动任务的细节见第 2.6 节。本文第 6 节教怎么用 `squeue` / `sacct` 看到这些阶段。
 
 [↑ 返回目录](#toc)
 
@@ -149,18 +149,18 @@ prev=$(sbatch --parsable ${prev:+--dependency=afterany:$prev} -N $n allreduce.sb
 
 ### 5.1 概念索引
 
-sbatch / srun 的分工、作业脚本在哪里执行、环境变量三类、Slurm 与 bash 的界线、直接 `srun` 与 `sbatch` + `srun` 的对比，已移到 `basic-concepts.md` 第 3 节（通用概念集中放在那里）：
+sbatch / srun 的分工、作业脚本在哪里执行、环境变量三类、Slurm 与 bash 的界线、直接 `srun` 与 `sbatch` + `srun` 的对比，已移到 `basic-concepts.md` 第 2 节（通用概念集中放在那里）：
 
 | 想了解 | 看 |
 |---|---|
-| 为什么要 `sbatch` + `srun`，只写 `python3` 会怎样 | `basic-concepts.md` 第 3.1 节 |
-| 脚本在哪个节点执行，为什么命令要在计算节点上存在 | 第 3.2 节 |
-| 提交之后 Slurm 做了什么（入队、分配、运行、清理的 7 个阶段） | 第 3.3 节 |
-| `SLURM_PROCID`、`SLURM_NTASKS` 等变量谁设置、`srun` 怎么知道起几个进程 | 第 3.4 节 |
-| `$(dirname "$0")` 是谁的写法，为什么用 `SLURM_SUBMIT_DIR` | 第 3.5 节 |
-| `srun` 执行后 Slurm 具体做了什么（step、凭证、任务启动、输出转发） | 第 3.6 节 |
-| 直接 `srun` 与 `sbatch` + `srun` 的区别，本项目为什么选后者 | 第 3.7 节 |
-| 在 head 上和在计算节点上跑 `srun` 有什么区别 | 第 3.8 节 |
+| 为什么要 `sbatch` + `srun`，只写 `python3` 会怎样 | `basic-concepts.md` 第 2.1 节 |
+| 脚本在哪个节点执行，为什么命令要在计算节点上存在 | 第 2.2 节 |
+| 提交之后 Slurm 做了什么（入队、分配、运行、清理的 7 个阶段） | 第 2.3 节 |
+| `SLURM_PROCID`、`SLURM_NTASKS` 等变量谁设置、`srun` 怎么知道起几个进程 | 第 2.4 节 |
+| `$(dirname "$0")` 是谁的写法，为什么用 `SLURM_SUBMIT_DIR` | 第 2.5 节 |
+| `srun` 执行后 Slurm 具体做了什么（step、凭证、任务启动、输出转发） | 第 2.6 节 |
+| 直接 `srun` 与 `sbatch` + `srun` 的区别，本项目为什么选后者 | 第 2.7 节 |
+| 在 head 上和在计算节点上跑 `srun` 有什么区别 | 第 2.8 节 |
 
 ### 5.2 日志：一个作业一个文件
 
@@ -241,7 +241,7 @@ N=1 的作业已结束所以不在队列里；81（N=2）在跑；82（N=3）是
 /var/lib/slurm/slurmd/job00075/slurm_script: line 41: scontrol: command not found
 ```
 
-**原因**：作业脚本在**计算节点**上执行（`basic-concepts.md` 第 3.2 节），而计算节点当时只装了 `slurmd`，**没有 `scontrol`，也没有 `srun`**（head 上有：它们在 `slurm-client` 包里，被 `slurmctld` 依赖而自动装上；`slurmd` 不依赖它，所以计算节点没有）。脚本里的 `scontrol show hostnames` 先失败，即使绕过它，最后的 `srun` 也会失败。这是集群搭建时的缺口：`basic-3-8vcpu-3-h100.md` 第 3.1 节的装包表里计算节点只列了 `slurmd`，当时没有人在计算节点上跑过需要这些命令的脚本。
+**原因**：作业脚本在**计算节点**上执行（`basic-concepts.md` 第 2.2 节），而计算节点当时只装了 `slurmd`，**没有 `scontrol`，也没有 `srun`**（head 上有：它们在 `slurm-client` 包里，被 `slurmctld` 依赖而自动装上；`slurmd` 不依赖它，所以计算节点没有）。脚本里的 `scontrol show hostnames` 先失败，即使绕过它，最后的 `srun` 也会失败。这是集群搭建时的缺口：`basic-3-8vcpu-3-h100.md` 第 3.1 节的装包表里计算节点只列了 `slurmd`，当时没有人在计算节点上跑过需要这些命令的脚本。
 
 **修复**：采用主流做法，在 6 台计算节点用 root 补装 `slurm-client`（23.11.4-1.2ubuntu5，与集群版本一致）。该包只有命令、没有守护进程，不改变 `slurmd` 行为，不需要重启服务，也不需要额外配置（命令按本机 `/etc/slurm/slurm.conf` 找 head，用已有的 MUNGE 认证）。验证：6 台 `which srun sbatch scontrol squeue` 都有，`slurmd` 仍 `active`；`rshue` 在计算节点上 `scontrol ping` 返回 `Slurmctld(primary) at rs-nyc2-0 is UP`。集群文档 `basic-3-8vcpu-3-h100.md` 第 3.1 节和 `basic-3-8vcpu-3-h100-concepts.md` 第 1 节已同步。补装后重跑即成功（第 8 节）。
 

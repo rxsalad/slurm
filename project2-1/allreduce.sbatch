@@ -9,7 +9,7 @@
 #     project2：  srun python3 allreduce_bench.py                 （每个任务就是一个 rank，rank 来自 SLURM_PROCID）
 #     project2-1：srun ... torchrun ... allreduce_bench.py        （每个任务是一个 torchrun，rank 来自 torchrun 设的 RANK）
 # 其余（资源申请、MASTER_ADDR、NCCL 环境变量）完全相同，所以两边的带宽结果可以直接对比。
-# sbatch / srun 的分工、SLURM_* 变量的含义见 basic-concepts.md 第 3 节，这里不再重复。
+# sbatch / srun 的分工、SLURM_* 变量的含义见 basic-concepts.md 第 2 节，这里不再重复。
 # =====================================================================
 
 #SBATCH --job-name=allreduce-tr

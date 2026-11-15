@@ -5,7 +5,7 @@
 **额外目标：测试程序不依赖 Slurm**，只读 `torchrun` 的标准环境变量，将来可以原样搬到 Kubernetes 等平台（见[第 4 节](#s4)）。
 
 - **状态**：2026-11-15 运行成功。作业 93 / 94 / 95（N=1 / 2 / 3）全部 `COMPLETED`、`ExitCode=0:0`，`check` 全是 `OK`；带宽与 project2 在误差范围内一致，结果见[第 6 节](#s6)，已验证与未验证见[第 7 节](#s7)。
-- **相关文档**：`basic-project2.md`（`srun` 直接起的基线，指标定义、GPU 要点、状态命令都在那里，本文不重复）；NCCL 与网卡变量见 `basic-concepts.md` 第 1.2 节；sbatch / srun 概念见其第 3 节；多节点失败行为见其第 2 节。
+- **相关文档**：`basic-project2.md`（`srun` 直接起的基线，指标定义、GPU 要点、状态命令都在那里，本文不重复）；NCCL 与网卡变量见 `basic-concepts.md` 第 1.2 节；sbatch / srun 概念见其第 2 节；多节点失败行为见其第 3 节。
 - **文件位置**：源文件在 nuc 的 `/home/ubuntu/work/slurm/project2-1/`，运行副本在 hpc 的 `/mnt/rs-nyc2-slurm/rshue/project2-1/`。改源文件后必须同步到 hpc、日志要取回 nuc，见[第 8 节](#s8)。
 
 ## 目录 <a id="toc"></a>

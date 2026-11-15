@@ -3,7 +3,7 @@
 [project2-1](basic-project2-1.md) 的延伸：**关注"任务是怎么被创建出来的"，不关注性能**。在 Slurm + Open MPI 的集群上，MPI 任务有几种主流的创建方式；本项目把本集群**支持的**两种（`mpirun`、`srun --mpi=pmix`）各跑一遍，把**不支持的**三种（`srun --mpi=pmi2`、不带 `--mpi` 的 `srun`、`mpirun` 经 ssh）留成可复现的反面例子，并演示同一个 NCCL 测试程序（project2-1 的 `allreduce_bench.py`，一字不改）如何被这两种方式发起。在 Host（集群 head，`ssh hpc`，`rshue` 身份）上用 `sbatch` 提交，作业在 GPU 节点上跑。
 
 - **状态**：2026-11-15 运行成功。5 个作业（102–106）全部 `COMPLETED`、`ExitCode=0:0`：`mpirun` 与 `srun --mpi=pmix` 两种方式在 2、3 个节点上都能发起最小 MPI 程序和 NCCL 测试（校验全部 `OK`），三种反面例子按预期失败。结果见[第 7 节](#s7)，已验证与未验证见[第 8 节](#s8)；支持情况（第 3 节）来自先前的探测作业 96。
-- **相关文档**：MPI 任务创建方式的原理与主流做法见 `basic-concepts.md` 第 4 节；`allreduce_bench.py` 的来历与平台无关设计见 `basic-project2-1.md`；NCCL 与网卡变量见 `basic-concepts.md` 第 1.2 节；sbatch / srun 概念见其第 3 节。
+- **相关文档**：MPI 任务创建方式的原理与主流做法见 `basic-concepts.md` 第 4 节；`allreduce_bench.py` 的来历与平台无关设计见 `basic-project2-1.md`；NCCL 与网卡变量见 `basic-concepts.md` 第 1.2 节；sbatch / srun 概念见其第 2 节。
 - **文件位置**：源文件在 nuc 的 `/home/ubuntu/work/slurm/project2-2/`，运行副本在 hpc 的 `/mnt/rs-nyc2-slurm/rshue/project2-2/`。改源文件后必须同步到 hpc、日志要取回 nuc，见[第 9 节](#s9)。
 
 ## 目录 <a id="toc"></a>

@@ -6,7 +6,7 @@
 # 同一个作业里依次做：
 #   1. mpirun    —— mpirun 通过 Slurm（plm slurm）在每个节点起一个 orted 守护进程，再由它们起 rank；
 #   2. srun --mpi=pmix —— srun 直接起 rank，每个 rank 是一个 Slurm 任务，靠 slurmstepd 里内嵌的 PMIx 服务接线。
-# 原理见 basic-concepts.md 第 3 节；每一步的退出码都会打印，任何一步失败，整个作业以非 0 退出。
+# 原理见 basic-concepts.md 第 2 节；每一步的退出码都会打印，任何一步失败，整个作业以非 0 退出。
 #
 # 本程序不用 GPU，所以没有申请 GPU。
 # =====================================================================

@@ -3,7 +3,7 @@
 在自建 Slurm 集群 `rs-nyc2-hpc` 的 GPU 节点上，用 PyTorch `torch.distributed`（NCCL，TCP）测 GPU 张量 `all_reduce` 的耗时与带宽：节点数 1、2、3（每节点 1 张 H100），张量大小 1、2、4 GiB。是 [project1](basic-project1.md)（CPU 节点 / gloo）的 GPU 版，测法、指标、输出格式保持一致，方便对比。在 Host（集群 head，`ssh hpc`，`rshue` 身份）上用 `sbatch` 提交，作业在 GPU 节点上跑。
 
 - **状态**：2026-11-15 运行成功。作业 86 / 87 / 88（N=1 / 2 / 3）全部 `COMPLETED`、`ExitCode=0:0`，`check` 全是 `OK`，结果见[第 7 节](#s7)；已验证与未验证见[第 8 节](#s8)。
-- **相关文档**：集群与软件环境见 `basic-3-8vcpu-3-h100.md`；Slurm 原理见 `basic-3-8vcpu-3-h100-concepts.md`；NCCL 的网卡与环境变量见 `basic-concepts.md` 第 1.2 节；sbatch / srun 的概念见其第 3 节；CPU 版见 `basic-project1.md`。
+- **相关文档**：集群与软件环境见 `basic-3-8vcpu-3-h100.md`；Slurm 原理见 `basic-3-8vcpu-3-h100-concepts.md`；NCCL 的网卡与环境变量见 `basic-concepts.md` 第 1.2 节；sbatch / srun 的概念见其第 2 节；CPU 版见 `basic-project1.md`。
 - **文件位置**：源文件在 nuc 的 `/home/ubuntu/work/slurm/project2/`，运行副本在 hpc 的 `/mnt/rs-nyc2-slurm/rshue/project2/`（计算节点只读得到 NFS）。改源文件后必须同步到 hpc、运行产生的日志要取回 nuc，见[第 9 节](#s9)。
 
 ## 目录 <a id="toc"></a>
@@ -81,7 +81,7 @@ sacct -j <作业号> -X -o JobID,State,Elapsed,NodeList,ExitCode   # 结束后�
 
 | 步骤 | 做法 | 为什么 |
 |---|---|---|
-| rank / world | 读 `SLURM_PROCID`、`SLURM_NTASKS` | 由 `srun` 注入，每个进程各不相同（`basic-concepts.md` 第 3.4 节） |
+| rank / world | 读 `SLURM_PROCID`、`SLURM_NTASKS` | 由 `srun` 注入，每个进程各不相同（`basic-concepts.md` 第 2.4 节） |
 | 检查 GPU | `torch.cuda.is_available()` 为假就报错、退出码 2 | 没申请 GPU 时本节点看不到卡；提前退出，配合 `--kill-on-bad-exit=1` 不会让其余 rank 等超时 |
 | 选设备 | `torch.cuda.set_device(SLURM_LOCALID)`，每节点 1 个进程，即 `cuda:0` | 作业只被分到 1 张卡，经 cgroup 隔离后进程里只看得到这 1 张，编号就是 `cuda:0` |
 | 初始化 | `init_process_group("nccl", init_method="tcp://MASTER_ADDR:MASTER_PORT", device_id=...)`，超时 10 分钟 | rank 0 在该地址监听，其余 rank 连过来交换信息，之后 NCCL 建立 GPU 间连接 |
@@ -136,7 +136,7 @@ sacct -j <作业号> -X -o JobID,State,Elapsed,NodeList,ExitCode   # 结束后�
 
 `srun` 的两个选项：
 - `--gpus-per-node=1`：在 step 里再申请一遍 GPU。作业已经有 GPU，`srun` 通常会继承，但这里显式写出，**不依赖继承规则**；
-- `--kill-on-bad-exit=1`：任何一个进程以非 0 退出，立刻终止其余进程。默认不杀，一个 rank 崩了其余 rank 可能一直等它，直到 10 分钟超时（`basic-concepts.md` 第 2.1、2.4 节）。
+- `--kill-on-bad-exit=1`：任何一个进程以非 0 退出，立刻终止其余进程。默认不杀，一个 rank 崩了其余 rank 可能一直等它，直到 10 分钟超时（`basic-concepts.md` 第 3.1、3.4 节）。
 
 ### 4.3 `run_all.sh` 里的 `sbatch` 那一行
 
@@ -161,7 +161,7 @@ prev=$(sbatch --parsable ${prev:+--dependency=afterany:$prev} -N $n allreduce.sb
 **失败时怎么快速退出**：
 - 看不到 GPU：程序退出码 2，`--kill-on-bad-exit=1` 终止其余 rank，作业 `FAILED`；
 - 校验失败：退出码 1，作业 `FAILED`；
-- 某个 rank 崩溃：其余 rank 通常很快因连接断开而报错退出（`basic-concepts.md` 第 2.4 节，**未测**）；
+- 某个 rank 崩溃：其余 rank 通常很快因连接断开而报错退出（`basic-concepts.md` 第 3.4 节，**未测**）；
 - 某节点卡死或断网：没有退出事件，只能等 10 分钟的超时或 `--time` 到期。
 
 [↑ 返回目录](#toc)
