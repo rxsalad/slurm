@@ -180,17 +180,19 @@ Ubuntu 24.04 apt 源的 Slurm **23.11.4** + MUNGE 0.5.15，cgroup v2。总流程
 | 角色 | 包 |
 |---|---|
 | head | `chrony munge slurmctld slurmdbd mariadb-server libpmix2t64` |
-| CPU compute ×3 | `chrony munge slurmd libpmix2t64 docker.io openmpi-bin libopenmpi-dev python3-pip python3-dev` |
-| GPU compute ×3 | `chrony munge slurmd libpmix2t64 openmpi-bin libopenmpi-dev python3-pip python3-dev`（docker、nvidia-container-toolkit、CUDA toolkit 镜像预装） |
+| CPU compute ×3 | `chrony munge slurmd slurm-client libpmix2t64 docker.io openmpi-bin libopenmpi-dev python3-pip python3-dev` |
+| GPU compute ×3 | `chrony munge slurmd slurm-client libpmix2t64 openmpi-bin libopenmpi-dev python3-pip python3-dev`（docker、nvidia-container-toolkit、CUDA toolkit 镜像预装） |
 
 ```bash
 APT='DEBIAN_FRONTEND=noninteractive apt-get install -y -qq'
 $SSH root@$HEAD "apt-get update -qq && $APT chrony munge slurmctld slurmdbd mariadb-server libpmix2t64"
-for h in $CPU_NODES; do $SSH root@$h "apt-get update -qq && $APT chrony munge slurmd libpmix2t64 docker.io openmpi-bin libopenmpi-dev python3-pip python3-dev"; done
-for h in $GPU_NODES; do $SSH root@$h "apt-get update -qq && $APT chrony munge slurmd libpmix2t64 openmpi-bin libopenmpi-dev python3-pip python3-dev"; done
+for h in $CPU_NODES; do $SSH root@$h "apt-get update -qq && $APT chrony munge slurmd slurm-client libpmix2t64 docker.io openmpi-bin libopenmpi-dev python3-pip python3-dev"; done
+for h in $GPU_NODES; do $SSH root@$h "apt-get update -qq && $APT chrony munge slurmd slurm-client libpmix2t64 openmpi-bin libopenmpi-dev python3-pip python3-dev"; done
 ```
 
 两个包名坑（Ubuntu 24.04 实测）：无 **`munge-tools` 包**（那是 RHEL 的叫法，`munge`/`unmunge` 都在 `munge` 包里）；**`libpmix2t64` 必须另装**——PMIx 是 Slurm 起作业步骤的进程管理/启动接口（slurmstepd 内嵌 PMIx server），守护进程是运行时 dlopen 加载它的（`ldd` 里看不到），apt 依赖不跟踪，漏装则 slurmctld 报 `can not load PMIx library`、`srun` 起不了作业步骤。包名里 `2` 是 `libpmix.so.2` 的 soname，`t64` 是 Ubuntu 64 位 time_t 过渡后缀。`openmpi-bin + libopenmpi-dev` 提供 mpirun/mpicc；PyTorch 见第 4 节。
+
+**`slurm-client` 必须装在计算节点上**：`sbatch` 脚本是由 slurmd 复制到计算节点、在第一个分到的节点上执行的，脚本里的 `srun`、`scontrol` 等命令在**计算节点**上被调用。`slurmd` 包本身不带这些命令、也不依赖 `slurm-client`；它们在 `slurm-client` 包里，head 上是被 `slurmctld` 依赖而自动装上的（`dpkg -S /usr/bin/scontrol` 显示属于 `slurm-client`），所以最初只有 head 有。漏装的现象：脚本报 `scontrol: command not found`，作业秒退、退出码 127。它没有守护进程，装完不用重启任何服务，命令按本机 `/etc/slurm/slurm.conf` 找 head 并用 MUNGE 认证，不需要额外配置。原因分析见 `basic-3-8vcpu-3-h100-concepts.md` 第 1 节。
 
 ### 3.2 时间同步（7 台） <a id="s3-2"></a>
 
@@ -684,6 +686,8 @@ doctl compute droplet delete --tag-name $TAG                                    
 - 会计：`sacct` 作业全部落库，`AllocTRES` 显示 `DefMemPerCPU` 生效（cpu 单核 `mem=1800M`、gpu `mem=11500M`）
 - PyTorch 2.15.0：CPU×3 装 `+cpu` 版、GPU×3 装 `+cu132` 版（`torch.cuda.is_available()=True`、识别 H100、CUDA matmul 通过）；Slurm 作业内 CPU/GPU 的 `import torch` 均通过
 - 装 torch 的坑：`--break-system-packages` 不够，须加 `--ignore-installed typing_extensions`
+
+**补装 slurm-client（2026-11-15）**：project1 首次运行时 sbatch 脚本在计算节点上报 `scontrol: command not found`，查明计算节点只装了 `slurmd`；已在 6 台计算节点补装 `slurm-client`（23.11.4-1.2ubuntu5），第 3.1 节装包表同步更新。验证：6 台 `which srun sbatch scontrol squeue` 均有、slurmd 仍 active；`rshue` 在计算节点上 `scontrol ping` 为 UP。第 8 节验收脚本**没有**检查这一项（未改动，原结果 71 项 PASS 不变）。
 
 **rshue 用户创建与验证（2026-11-15）**：创建前 7 台均无该用户、`ssh rshue@head` 报 `Permission denied (publickey)`；按第 6 节创建后：7 台 `id rshue` 均为 `uid=1001(rshue) gid=1001(rshue)`；rshue 免密登录 head 成功，`sinfo`/`squeue` 正常；`srun -p cpu hostname` 落到 rs-nyc2-8vcpu-1；`srun -p gpu --gpus=1` 作业内 `id` 含 `112(docker)`、`docker ps` 正常、`nvidia-smi -L` 见 1 块 H100（`disable_send_gids` 生效）；`/mnt/rs-nyc2-slurm/rshue` 以 rshue 身份登录后创建成功。
 

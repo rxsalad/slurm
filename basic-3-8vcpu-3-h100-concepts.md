@@ -46,11 +46,16 @@
 |---|---|---|
 | slurmctld | head | 调度决策、节点/作业状态；唯一的"大脑" |
 | slurmd | 每个计算节点 | 节点代理：接作业、建 cgroup、起进程 |
+| Slurm 客户端命令（`slurm-client` 包） | **全部 7 台** | `sbatch` / `srun` / `scontrol` / `squeue` / `sinfo` / `sacct` 等命令；**没有守护进程**，每次执行时才临时连 slurmctld（按本机 `/etc/slurm/slurm.conf` 找 `SlurmctldHost`，MUNGE 认证），不需要额外配置 |
 | slurmdbd + MariaDB | head | 会计（作业历史）；只有 slurmctld 连 slurmdbd，计算节点从不碰数据库 |
 | MUNGE | 全部 | 节点间认证 |
 | chrony | 全部 | 对时（MUNGE 票据依赖时钟） |
 
 **铁律：同一集群所有节点必须同一版本**（ctld↔slurmd 协议互通），升级要全集群一起。**实测**：7 台均为 `slurm-wlm 23.11.4`。
+
+**为什么计算节点也必须装客户端命令**：`sbatch` 在 head 上**提交**，但批处理脚本由 slurmd 复制到 `/var/lib/slurm/slurmd/job<作业号>/slurm_script`，在**第一个分到的计算节点**上执行，head 不运行脚本内容。脚本里常见的 `srun`（把进程铺到所有分到的节点）、`scontrol show hostnames`（展开节点列表）、`squeue` 等，都是在计算节点上被调用的，所以这些命令必须在**计算节点**上存在。`slurmd` 包本身不带它们、也不依赖 `slurm-client`；它们在 `slurm-client` 包里，head 上是被 `slurmctld` 依赖而自动装上的（`dpkg -S /usr/bin/scontrol` 显示属于 `slurm-client`），所以最初只有 head 有。
+
+> **踩坑（2026-11-15）**：最初计算节点只装了 `slurmd`，脚本里的 `scontrol` 报 `command not found`（退出码 127），project1 的三个作业（75/76/77）全部失败。补装 `slurm-client`（23.11.4-1.2ubuntu5，6 台计算节点）后修复。该包不改变 slurmd 的行为，装完 slurmd 仍 `active`、`sinfo` 仍 6 节点 idle，**不需要重启任何服务**。
 
 [↑ 返回目录](#top)
 
@@ -484,6 +489,7 @@ sacct -j 42                           # 状态、核/内存/GPU、耗时（写�
 | 3 | ✅ 作业里的 docker 组 | `LaunchParameters=disable_send_gids`（**实测**） | 不需要统一各节点 GID，也不需要给 head 加 docker 组 |
 | 4 | ✅ 无废弃参数 | slurm.conf 里没有 `CryptoType` 等 | — |
 | 5 | ⚠️ 会计无 association | `AccountingStorageEnforce=none`，rshue 无关联、作业无 Account（**实测**） | 无法做配额/公平份额；多人共用前再用 `sacctmgr` 建账户并设 Enforce |
+| 7 | ✅ 计算节点有客户端命令 | 6 台计算节点已装 `slurm-client`（**实测**：`which srun sbatch scontrol squeue` 都在；`rshue` 在计算节点上 `scontrol ping` 返回 `Slurmctld(primary) at rs-nyc2-0 is UP`） | sbatch 脚本里可以直接用 `srun` / `scontrol`；见第 1 节 |
 | 6 | ⚠️ docker 不受 Slurm 限制 | 内存 / CPU / GPU 对容器均不强制，`scancel` 后容器残留（**实测**） | 限制谁能用 docker，或迁 apptainer；脚本里用 `trap` + `docker stop` 兜底 |
 
 [↑ 返回目录](#top)
@@ -505,6 +511,7 @@ sacct -j 42                           # 状态、核/内存/GPU、耗时（写�
 | NFS root squash | root 建文件属主 65534，`chown` 被拒；rshue 的 uid 1001 透传，跨节点属主一致；600 文件 root 读被拒；根目录 777 |
 | 会计 | 用户表只有 root，关联只有 root；rshue 的作业 Account 为空；`AccountingStorageEnforce=none`；表名带集群前缀 |
 | 重启 slurmd | 作业仍 `RUNNING`，pid 不变 |
+| 计算节点客户端命令 | 补装前：计算节点上 `scontrol`、`srun` 等均不存在（`which` 无输出），sbatch 脚本调用 `scontrol` 报 `command not found`；补装 `slurm-client` 后 6 台都有 `srun/sbatch/scontrol/squeue`，版本 `slurm-wlm 23.11.4`，slurmd 仍 `active`；`rshue` 在计算节点上 `scontrol ping` 为 UP、`sinfo` 看到 cpu 3 + gpu 3 个 idle，无需额外配置 |
 | 版本差异 | man 页逐项核对（`common.conf`、`SchedulerType`、`CryptoType`、`DbdPort`、cgroup v1 等）；`squeue/sacct -u all` 报错、`scontrol purge` 不存在；`srun` 只有 `--container` / `--container-id`，无 `oci.conf` |
 
 **没有在本集群重做、保持原标记的**：docker 加 `disable_send_gids` 之前的报错现象（第 5 节说明）、apptainer 的约束效果（按文档推断）、`sacctmgr add/mod` 语法（按文档）、GPU 显存/算力不归 cgroup（按文档）、PMIx 漏装的报错和几处 fatal 报错（部署时实测，不便为复测而破坏线上配置）。
