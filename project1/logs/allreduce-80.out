@@ -1,0 +1,29 @@
+[rank 0/1] host=rs-nyc2-8vcpu-1
+  1GiB warmup 0: 0.002s
+  1GiB warmup 1: 0.000s
+  1GiB iter 2: 0.000s
+  1GiB iter 3: 0.000s
+  1GiB iter 4: 0.000s
+  1GiB iter 5: 0.000s
+  1GiB iter 6: 0.000s
+  2GiB warmup 0: 0.000s
+  2GiB warmup 1: 0.000s
+  2GiB iter 2: 0.000s
+  2GiB iter 3: 0.000s
+  2GiB iter 4: 0.000s
+  2GiB iter 5: 0.000s
+  2GiB iter 6: 0.000s
+  4GiB warmup 0: 0.000s
+  4GiB warmup 1: 0.000s
+  4GiB iter 2: 0.000s
+  4GiB iter 3: 0.000s
+  4GiB iter 4: 0.000s
+  4GiB iter 5: 0.000s
+  4GiB iter 6: 0.000s
+
+=== 结果：1 个节点，每节点 1 进程，gloo ===
+   GiB   avg(s)  best(s)  algbw(GB/s)  busbw(GB/s)  check
+     1    0.000    0.000    12796.534        0.000  OK
+     2    0.000    0.000    21775.247        0.000  OK
+     4    0.000    0.000    42933.874        0.000  OK
+（1 个节点时没有通信，仅是内存归约基线，busbw 为 0）
