@@ -1,0 +1,32 @@
+NCCL version 2.30.7+cuda13.3
+[rank 1/3] host=rs-nyc2-h100x1-2 gpu=NVIDIA H100 80GB HBM3 launcher=torchrun
+[rank 0/3] host=rs-nyc2-h100x1-1 gpu=NVIDIA H100 80GB HBM3 launcher=torchrun
+torch=2.15.0+cu132 nccl=2.30.7 NCCL_IB_TC=104 NCCL_SOCKET_IFNAME=eth1 NCCL_DEBUG=WARN MASTER=10.100.0.4:20095
+[rank 2/3] host=rs-nyc2-h100x1-3 gpu=NVIDIA H100 80GB HBM3 launcher=torchrun
+  1GiB warmup 0: 1.578s
+  1GiB warmup 1: 1.579s
+  1GiB iter 2: 1.518s
+  1GiB iter 3: 1.496s
+  1GiB iter 4: 1.493s
+  1GiB iter 5: 1.529s
+  1GiB iter 6: 1.508s
+  2GiB warmup 0: 3.057s
+  2GiB warmup 1: 2.976s
+  2GiB iter 2: 3.010s
+  2GiB iter 3: 3.065s
+  2GiB iter 4: 3.038s
+  2GiB iter 5: 2.999s
+  2GiB iter 6: 2.948s
+  4GiB warmup 0: 6.013s
+  4GiB warmup 1: 6.113s
+  4GiB iter 2: 6.053s
+  4GiB iter 3: 6.308s
+  4GiB iter 4: 6.117s
+  4GiB iter 5: 6.062s
+  4GiB iter 6: 6.009s
+
+=== 结果：3 个 rank（每个 rank 1 张 GPU），nccl，launcher=torchrun ===
+   GiB   avg(s)  best(s)  algbw(GB/s)  busbw(GB/s)  check
+     1    1.509    1.493        0.712        0.949  OK
+     2    3.012    2.948        0.713        0.951  OK
+     4    6.110    6.009        0.703        0.937  OK
