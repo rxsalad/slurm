@@ -1,0 +1,141 @@
+
+##### 1a mpirun, 不设网卡变量
+rank 0/2 host=rs-nyc2-h100x1-1 allreduce=3 expect=3 | OMPI_RANK=0 PMIX_RANK=0 PMI_RANK=- SLURM_PROCID=0
+rank 1/2 host=rs-nyc2-h100x1-2 allreduce=3 expect=3 | OMPI_RANK=1 PMIX_RANK=1 PMI_RANK=- SLURM_PROCID=0
+[exit=0]
+
+##### 1b mpirun, 设 eth1
+rank 0/2 host=rs-nyc2-h100x1-1 allreduce=3 expect=3 | OMPI_RANK=0 PMIX_RANK=0 PMI_RANK=- SLURM_PROCID=0
+rank 1/2 host=rs-nyc2-h100x1-2 allreduce=3 expect=3 | OMPI_RANK=1 PMIX_RANK=1 PMI_RANK=- SLURM_PROCID=0
+[exit=0]
+
+##### 2  srun --mpi=pmix
+rank 0/2 host=rs-nyc2-h100x1-1 allreduce=3 expect=3 | OMPI_RANK=- PMIX_RANK=0 PMI_RANK=- SLURM_PROCID=0
+rank 1/2 host=rs-nyc2-h100x1-2 allreduce=3 expect=3 | OMPI_RANK=- PMIX_RANK=1 PMI_RANK=- SLURM_PROCID=1
+[exit=0]
+
+##### 3  srun --mpi=pmi2
+srun: error: rs-nyc2-h100x1-1: task 0: Exited with exit code 1
+[rs-nyc2-h100x1-1:52129] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+--------------------------------------------------------------------------
+The application appears to have been direct launched using "srun",
+but OMPI was not built with SLURM's PMI support and therefore cannot
+execute. There are several options for building PMI support under
+SLURM, depending upon the SLURM version you are using:
+
+  version 16.05 or later: you can use SLURM's PMIx support. This
+  requires that you configure and build SLURM --with-pmix.
+
+  Versions earlier than 16.05: you must use either SLURM's PMI-1 or
+  PMI-2 support. SLURM builds PMI-1 by default, or you can manually
+  install PMI-2. You must then build Open MPI using --with-pmi pointing
+  to the SLURM PMI library location.
+
+Please configure as appropriate and try again.
+--------------------------------------------------------------------------
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[rs-nyc2-h100x1-1:52129] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+[rs-nyc2-h100x1-2:50157] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+--------------------------------------------------------------------------
+The application appears to have been direct launched using "srun",
+but OMPI was not built with SLURM's PMI support and therefore cannot
+execute. There are several options for building PMI support under
+SLURM, depending upon the SLURM version you are using:
+
+  version 16.05 or later: you can use SLURM's PMIx support. This
+  requires that you configure and build SLURM --with-pmix.
+
+  Versions earlier than 16.05: you must use either SLURM's PMI-1 or
+  PMI-2 support. SLURM builds PMI-1 by default, or you can manually
+  install PMI-2. You must then build Open MPI using --with-pmi pointing
+  to the SLURM PMI library location.
+
+Please configure as appropriate and try again.
+--------------------------------------------------------------------------
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+srun: error: rs-nyc2-h100x1-2: task 1: Exited with exit code 1
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[rs-nyc2-h100x1-2:50157] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+[exit=1]
+
+##### 4  srun (不带 --mpi)
+[rs-nyc2-h100x1-2:50167] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+--------------------------------------------------------------------------
+The application appears to have been direct launched using "srun",
+but OMPI was not built with SLURM's PMI support and therefore cannot
+execute. There are several options for building PMI support under
+SLURM, depending upon the SLURM version you are using:
+
+  version 16.05 or later: you can use SLURM's PMIx support. This
+  requires that you configure and build SLURM --with-pmix.
+
+  Versions earlier than 16.05: you must use either SLURM's PMI-1 or
+  PMI-2 support. SLURM builds PMI-1 by default, or you can manually
+  install PMI-2. You must then build Open MPI using --with-pmi pointing
+  to the SLURM PMI library location.
+
+Please configure as appropriate and try again.
+--------------------------------------------------------------------------
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+[rs-nyc2-h100x1-1:52148] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+--------------------------------------------------------------------------
+The application appears to have been direct launched using "srun",
+but OMPI was not built with SLURM's PMI support and therefore cannot
+execute. There are several options for building PMI support under
+SLURM, depending upon the SLURM version you are using:
+
+  version 16.05 or later: you can use SLURM's PMIx support. This
+  requires that you configure and build SLURM --with-pmix.
+
+  Versions earlier than 16.05: you must use either SLURM's PMI-1 or
+  PMI-2 support. SLURM builds PMI-1 by default, or you can manually
+  install PMI-2. You must then build Open MPI using --with-pmi pointing
+  to the SLURM PMI library location.
+
+Please configure as appropriate and try again.
+--------------------------------------------------------------------------
+*** An error occurred in MPI_Init
+*** on a NULL communicator
+srun: error: rs-nyc2-h100x1-2: task 1: Exited with exit code 1
+srun: error: rs-nyc2-h100x1-1: task 0: Exited with exit code 1
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[rs-nyc2-h100x1-1:52148] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+*** MPI_ERRORS_ARE_FATAL (processes in this communicator will now abort,
+***    and potentially your MPI job)
+[rs-nyc2-h100x1-2:50167] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+[exit=1]
+
+##### 5  mpirun 经 ssh（plm rsh）
+Warning: Permanently added 'rs-nyc2-h100x1-2' (ED25519) to the list of known hosts.
+rshue@rs-nyc2-h100x1-2: Permission denied (publickey).
+--------------------------------------------------------------------------
+ORTE was unable to reliably start one or more daemons.
+This usually is caused by:
+
+* not finding the required libraries and/or binaries on
+  one or more nodes. Please check your PATH and LD_LIBRARY_PATH
+  settings, or configure OMPI with --enable-orterun-prefix-by-default
+
+* lack of authority to execute on one or more specified nodes.
+  Please verify your allocation and authorities.
+
+* the inability to write startup files into /tmp (--tmpdir/orte_tmpdir_base).
+  Please check with your sys admin to determine the correct location to use.
+
+*  compilation of the orted with dynamic libraries when static are required
+  (e.g., on Cray). Please check your configure cmd line and consider using
+  one of the contrib/platform definitions for your system type.
+
+* an inability to create a connection back to mpirun due to a
+  lack of common network interfaces and/or no route found between
+  them. Please check network connectivity (including firewalls
+  and network routing requirements).
+--------------------------------------------------------------------------
+[exit=255]

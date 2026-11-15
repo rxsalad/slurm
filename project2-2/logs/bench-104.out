@@ -1,0 +1,74 @@
+
+##### 1. mpirun
+[mpi_env] host=rs-nyc2-h100x1-1 RANK=0 WORLD_SIZE=2 LOCAL_RANK=0 MASTER=10.100.0.4:20104
+[mpi_env] host=rs-nyc2-h100x1-2 RANK=1 WORLD_SIZE=2 LOCAL_RANK=0 MASTER=10.100.0.4:20104
+NCCL version 2.30.7+cuda13.3
+[rank 0/2] host=rs-nyc2-h100x1-1 gpu=NVIDIA H100 80GB HBM3 launcher=other
+torch=2.15.0+cu132 nccl=2.30.7 NCCL_IB_TC=104 NCCL_SOCKET_IFNAME=eth1 NCCL_DEBUG=WARN MASTER=10.100.0.4:20104
+[rank 1/2] host=rs-nyc2-h100x1-2 gpu=NVIDIA H100 80GB HBM3 launcher=other
+  1GiB warmup 0: 1.951s
+  1GiB warmup 1: 1.858s
+  1GiB iter 2: 1.914s
+  1GiB iter 3: 1.865s
+  1GiB iter 4: 1.852s
+  1GiB iter 5: 1.868s
+  1GiB iter 6: 1.891s
+  2GiB warmup 0: 3.725s
+  2GiB warmup 1: 3.694s
+  2GiB iter 2: 3.678s
+  2GiB iter 3: 3.741s
+  2GiB iter 4: 3.706s
+  2GiB iter 5: 3.710s
+  2GiB iter 6: 3.715s
+  4GiB warmup 0: 7.298s
+  4GiB warmup 1: 7.420s
+  4GiB iter 2: 7.455s
+  4GiB iter 3: 7.432s
+  4GiB iter 4: 7.372s
+  4GiB iter 5: 7.397s
+  4GiB iter 6: 7.453s
+
+=== 结果：2 个 rank（每个 rank 1 张 GPU），nccl，launcher=other ===
+   GiB   avg(s)  best(s)  algbw(GB/s)  busbw(GB/s)  check
+     1    1.878    1.852        0.572        0.572  OK
+     2    3.710    3.678        0.579        0.579  OK
+     4    7.422    7.372        0.579        0.579  OK
+[exit=0]
+
+##### 2. srun --mpi=pmix
+[mpi_env] host=rs-nyc2-h100x1-1 RANK=0 WORLD_SIZE=2 LOCAL_RANK=0 MASTER=10.100.0.4:20105
+[mpi_env] host=rs-nyc2-h100x1-2 RANK=1 WORLD_SIZE=2 LOCAL_RANK=0 MASTER=10.100.0.4:20105
+[rank 1/2] host=rs-nyc2-h100x1-2 gpu=NVIDIA H100 80GB HBM3 launcher=other
+[rank 0/2] host=rs-nyc2-h100x1-1 gpu=NVIDIA H100 80GB HBM3 launcher=other
+torch=2.15.0+cu132 nccl=2.30.7 NCCL_IB_TC=104 NCCL_SOCKET_IFNAME=eth1 NCCL_DEBUG=WARN MASTER=10.100.0.4:20105
+  1GiB warmup 0: 0.909s
+  1GiB warmup 1: 0.889s
+  1GiB iter 2: 0.874s
+  1GiB iter 3: 0.883s
+  1GiB iter 4: 0.888s
+  1GiB iter 5: 0.863s
+  1GiB iter 6: 0.918s
+  2GiB warmup 0: 1.787s
+  2GiB warmup 1: 1.743s
+  2GiB iter 2: 1.709s
+  2GiB iter 3: 1.844s
+  2GiB iter 4: 1.759s
+  2GiB iter 5: 1.820s
+  2GiB iter 6: 1.757s
+  4GiB warmup 0: 3.496s
+  4GiB warmup 1: 3.514s
+  4GiB iter 2: 3.561s
+  4GiB iter 3: 3.472s
+  4GiB iter 4: 3.533s
+  4GiB iter 5: 3.515s
+  4GiB iter 6: 3.545s
+
+=== 结果：2 个 rank（每个 rank 1 张 GPU），nccl，launcher=other ===
+   GiB   avg(s)  best(s)  algbw(GB/s)  busbw(GB/s)  check
+     1    0.885    0.863        1.213        1.213  OK
+     2    1.778    1.709        1.208        1.208  OK
+     4    3.525    3.472        1.218        1.218  OK
+NCCL version 2.30.7+cuda13.3
+[exit=0]
+
+失败的方式数：0
