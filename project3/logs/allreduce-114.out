@@ -1,0 +1,34 @@
+[docker_run] host=rs-nyc2-h100x1-1 name=allreduce-114-0 image=pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime GPU=0 RANK=0 WORLD_SIZE=1 LOCAL_RANK=0 MASTER=10.100.0.4:20114
+[rank 0/1] host=rs-nyc2-h100x1-1 gpu=NVIDIA H100 80GB HBM3 launcher=other
+torch=2.15.0+cu132 nccl=2.30.7 NCCL_IB_TC=104 NCCL_SOCKET_IFNAME=eth1 NCCL_DEBUG=WARN MASTER=10.100.0.4:20114
+  1GiB warmup 0: 0.000s
+  1GiB warmup 1: 0.000s
+  1GiB iter 2: 0.000s
+  1GiB iter 3: 0.000s
+  1GiB iter 4: 0.000s
+  1GiB iter 5: 0.000s
+  1GiB iter 6: 0.000s
+  2GiB warmup 0: 0.000s
+  2GiB warmup 1: 0.000s
+  2GiB iter 2: 0.000s
+  2GiB iter 3: 0.000s
+  2GiB iter 4: 0.000s
+  2GiB iter 5: 0.000s
+  2GiB iter 6: 0.000s
+  4GiB warmup 0: 0.000s
+  4GiB warmup 1: 0.000s
+  4GiB iter 2: 0.000s
+  4GiB iter 3: 0.000s
+  4GiB iter 4: 0.000s
+  4GiB iter 5: 0.000s
+  4GiB iter 6: 0.000s
+
+=== 结果：1 个 rank（每个 rank 1 张 GPU），nccl，launcher=other ===
+   GiB   avg(s)  best(s)  algbw(GB/s)  busbw(GB/s)  check
+     1    0.000    0.000          n/a          n/a  OK
+     2    0.000    0.000          n/a          n/a  OK
+     4    0.000    0.000          n/a          n/a  OK
+（1 个进程时 all_reduce 是空操作，没有通信，耗时和带宽无意义，请忽略；看 2 个及以上节点的结果）
+NCCL version 2.30.7+cuda13.3
+
+[2026-11-15 18:42:11] rs-nyc2-h100x1-1:1:1 [0] misc/ibvwrap.cc:185 (wrap_ibv_alloc_pd) NCCL WARN lib wrapper not initialized.
