@@ -27,6 +27,7 @@
   - [4.2 安装步骤](#s22)
   - [4.3 验证（2026-11-15 实测）](#s23)
   - [4.4 在作业里使用](#s24)
+- [附录：验证命令的原始输出](#appendix)
 <!-- toc:end -->
 
 ## 1. 创建机器 <a id="s1"></a>
@@ -711,5 +712,394 @@ srun -p amd    -n1       /opt/torch-2.14.1/bin/python -W ignore -c "$Q" </dev/nu
 - 脚本和数据放 `/mnt/ds`（4 台可见，见第 2 章）；解释器在各节点本地，**路径固定**，不要把 venv 复制到 `/mnt/ds` 当共享环境；
 - 想固定同一个入口，可在各节点建软链接（如 `/opt/torch -> /opt/torch-2.15.0`），本次未做；
 - **两个分区的 Python 环境不同**（CUDA 与 ROCm 不能混用），作业脚本要按分区选解释器。
+
+[↑ 返回目录](#top)
+
+## 附录：验证命令的原始输出 <a id="appendix"></a>
+
+在 head（`rs-atl1-0`）上直接执行的原始输出，未做删改（输出内嵌的时间戳为集群 UTC 时间；获取时 3 个计算节点均为 IDLE，无运行中作业）。可对照第 3 章的配置与 [3.8 验证](#s18) 的期望值：AMD 节点 `Gres=gpu:8(S:0-1)`（卡按 socket 绑定，3.5）、GPU 分区 `DefMemPerCPU=11000`（3.5）、cgroup 设备隔离开关（A.4 的 `ConstrainDevices`）。
+
+### A.1 `sinfo` <a id="ap1"></a>
+
+```
+PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+cpu*         up 1-00:00:00      1   idle rs-atl1-8vcpu-1
+nvidia       up 1-00:00:00      1   idle rs-nyc2-h100x1-1
+amd          up 1-00:00:00      1   idle rs-sfo2-mi300x8-1
+```
+
+```
+# sinfo -N -l
+Mon Nov 16 04:41:15 2026
+NODELIST           NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON
+rs-atl1-8vcpu-1        1      cpu*        idle 8       1:8:1  15000        0      1   (null) none
+rs-nyc2-h100x1-1       1    nvidia        idle 20     1:20:1 240000        0      1   (null) none
+rs-sfo2-mi300x8-1      1       amd        idle 160    2:80:1 192000        0      1   (null) none
+```
+
+### A.2 `scontrol show node`（各节点） <a id="ap2"></a>
+
+```
+# scontrol show node rs-atl1-8vcpu-1
+NodeName=rs-atl1-8vcpu-1 Arch=x86_64 CoresPerSocket=8
+   CPUAlloc=0 CPUEfctv=8 CPUTot=8 CPULoad=0.00
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=(null)
+   NodeAddr=rs-atl1-8vcpu-1 NodeHostName=rs-atl1-8vcpu-1 Version=23.11.4
+   OS=Linux 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026
+   RealMemory=15000 AllocMem=0 FreeMem=13096 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=cpu
+   BootTime=2026-11-15T19:19:03 SlurmdStartTime=2026-11-16T00:26:28
+   LastBusyTime=2026-11-16T01:17:01 ResumeAfterTime=None
+   CfgTRES=cpu=8,mem=15000M,billing=8
+   AllocTRES=
+   CapWatts=n/a
+   CurrentWatts=0 AveWatts=0
+   ExtSensorsJoules=n/a ExtSensorsWatts=0 ExtSensorsTemp=n/a
+```
+
+```
+# scontrol show node rs-nyc2-h100x1-1
+NodeName=rs-nyc2-h100x1-1 Arch=x86_64 CoresPerSocket=20
+   CPUAlloc=0 CPUEfctv=20 CPUTot=20 CPULoad=0.00
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=gpu:1
+   NodeAddr=rs-nyc2-h100x1-1 NodeHostName=rs-nyc2-h100x1-1 Version=23.11.4
+   OS=Linux 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026
+   RealMemory=240000 AllocMem=0 FreeMem=229597 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=nvidia
+   BootTime=2026-11-15T19:36:42 SlurmdStartTime=2026-11-16T00:26:28
+   LastBusyTime=2026-11-16T01:17:06 ResumeAfterTime=None
+   CfgTRES=cpu=20,mem=240000M,billing=20,gres/gpu=1
+   AllocTRES=
+   CapWatts=n/a
+   CurrentWatts=0 AveWatts=0
+   ExtSensorsJoules=n/a ExtSensorsWatts=0 ExtSensorsTemp=n/a
+```
+
+```
+# scontrol show node rs-sfo2-mi300x8-1
+NodeName=rs-sfo2-mi300x8-1 Arch=x86_64 CoresPerSocket=80
+   CPUAlloc=0 CPUEfctv=160 CPUTot=160 CPULoad=0.07
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=gpu:8(S:0-1)
+   NodeAddr=rs-sfo2-mi300x8-1 NodeHostName=rs-sfo2-mi300x8-1 Version=23.11.4
+   OS=Linux 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026
+   RealMemory=1920000 AllocMem=0 FreeMem=1883241 Sockets=2 Boards=1
+   State=IDLE ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=amd
+   BootTime=2026-11-15T19:20:39 SlurmdStartTime=2026-11-16T00:26:28
+   LastBusyTime=2026-11-16T04:30:26 ResumeAfterTime=None
+   CfgTRES=cpu=160,mem=1875G,billing=160,gres/gpu=8
+   AllocTRES=
+   CapWatts=n/a
+   CurrentWatts=0 AveWatts=0
+   ExtSensorsJoules=n/a ExtSensorsWatts=0 ExtSensorsTemp=n/a
+```
+
+### A.3 `scontrol show partitions` <a id="ap3"></a>
+
+```
+PartitionName=cpu
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=YES QoS=N/A
+   DefaultTime=NONE DisableRootJobs=NO ExclusiveUser=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=rs-atl1-8vcpu-1
+   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=8 TotalNodes=1 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED
+   TRES=cpu=8,mem=15000M,node=1,billing=8
+
+PartitionName=nvidia
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=NONE DisableRootJobs=NO ExclusiveUser=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=rs-nyc2-h100x1-1
+   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=20 TotalNodes=1 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=11000 MaxMemPerNode=UNLIMITED
+   TRES=cpu=20,mem=240000M,node=1,billing=20,gres/gpu=1
+
+PartitionName=amd
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=NONE DisableRootJobs=NO ExclusiveUser=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=rs-sfo2-mi300x8-1
+   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=160 TotalNodes=1 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=11000 MaxMemPerNode=UNLIMITED
+   TRES=cpu=160,mem=1875G,node=1,billing=160,gres/gpu=8
+```
+
+### A.4 `scontrol show config` <a id="ap4"></a>
+
+```
+Configuration data as of 2026-11-16T04:40:49
+AccountingStorageBackupHost = (null)
+AccountingStorageEnforce = none
+AccountingStorageHost   = rs-atl1-0
+AccountingStorageExternalHost = (null)
+AccountingStorageParameters = (null)
+AccountingStoragePort   = 6819
+AccountingStorageTRES   = cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpumem,gres/gpuutil
+AccountingStorageType   = accounting_storage/slurmdbd
+AccountingStorageUser   = N/A
+AccountingStoreFlags    = (null)
+AcctGatherEnergyType    = (null)
+AcctGatherFilesystemType = (null)
+AcctGatherInterconnectType = (null)
+AcctGatherNodeFreq      = 0 sec
+AcctGatherProfileType   = (null)
+AllowSpecResourcesUsage = No
+AuthAltTypes            = (null)
+AuthAltParameters       = (null)
+AuthInfo                = (null)
+AuthType                = auth/munge
+BatchStartTimeout       = 10 sec
+BcastExclude            = /lib,/usr/lib,/lib64,/usr/lib64
+BcastParameters         = (null)
+BOOT_TIME               = 2026-11-16T00:26:27
+BurstBufferType         = (null)
+CliFilterPlugins        = (null)
+ClusterName             = rs-hpc
+CommunicationParameters = (null)
+CompleteWait            = 0 sec
+CoreSpecPlugin          = (null)
+CpuFreqDef              = Unknown
+CpuFreqGovernors        = OnDemand,Performance,UserSpace
+CredType                = cred/munge
+DebugFlags              = (null)
+DefMemPerCPU            = 1800
+DependencyParameters    = (null)
+DisableRootJobs         = No
+EioTimeout              = 60
+EnforcePartLimits       = NO
+Epilog                  = (null)
+EpilogMsgTime           = 2000 usec
+EpilogSlurmctld         = (null)
+ExtSensorsType          = (null)
+ExtSensorsFreq          = 0 sec
+FairShareDampeningFactor = 1
+FederationParameters    = (null)
+FirstJobId              = 1
+GetEnvTimeout           = 2 sec
+GresTypes               = gpu
+GpuFreqDef              = (null)
+GroupUpdateForce        = 1
+GroupUpdateTime         = 600 sec
+HASH_VAL                = Match
+HealthCheckInterval     = 0 sec
+HealthCheckNodeState    = ANY
+HealthCheckProgram      = (null)
+InactiveLimit           = 0 sec
+InteractiveStepOptions  = --interactive --preserve-env --pty $SHELL
+JobAcctGatherFrequency  = 30
+JobAcctGatherType       = (null)
+JobAcctGatherParams     = (null)
+JobCompHost             = localhost
+JobCompLoc              = (null)
+JobCompParams           = (null)
+JobCompPort             = 0
+JobCompType             = (null)
+JobCompUser             = root
+JobContainerType        = (null)
+JobDefaults             = (null)
+JobFileAppend           = 0
+JobRequeue              = 1
+JobSubmitPlugins        = (null)
+KillOnBadExit           = 0
+KillWait                = 30 sec
+LaunchParameters        = disable_send_gids
+Licenses                = (null)
+LogTimeFormat           = iso8601_ms
+MailDomain              = (null)
+MailProg                = /bin/mail
+MaxArraySize            = 1001
+MaxBatchRequeue         = 5
+MaxDBDMsgs              = 20012
+MaxJobCount             = 10000
+MaxJobId                = 67043328
+MaxMemPerNode           = UNLIMITED
+MaxNodeCount            = 3
+MaxStepCount            = 40000
+MaxTasksPerNode         = 512
+MCSPlugin               = (null)
+MCSParameters           = (null)
+MessageTimeout          = 10 sec
+MinJobAge               = 300 sec
+MpiDefault              = (null)
+MpiParams               = (null)
+MULTIPLE_SLURMD         = Yes
+NEXT_JOB_ID             = 175
+NodeFeaturesPlugins     = (null)
+OverTimeLimit           = 0 min
+PluginDir               = /usr/lib/x86_64-linux-gnu/slurm-wlm
+PlugStackConfig         = (null)
+PowerParameters         = (null)
+PowerPlugin             = (null)
+PreemptMode             = OFF
+PreemptParameters       = (null)
+PreemptType             = (null)
+PreemptExemptTime       = 00:00:00
+PrEpParameters          = (null)
+PrEpPlugins             = prep/script
+PriorityParameters      = (null)
+PrioritySiteFactorParameters = (null)
+PrioritySiteFactorPlugin = (null)
+PriorityDecayHalfLife   = 7-00:00:00
+PriorityCalcPeriod      = 00:05:00
+PriorityFavorSmall      = No
+PriorityFlags           =
+PriorityMaxAge          = 7-00:00:00
+PriorityUsageResetPeriod = NONE
+PriorityType            = priority/multifactor
+PriorityWeightAge       = 0
+PriorityWeightAssoc     = 0
+PriorityWeightFairShare = 0
+PriorityWeightJobSize   = 0
+PriorityWeightPartition = 0
+PriorityWeightQOS       = 0
+PriorityWeightTRES      = (null)
+PrivateData             = none
+ProctrackType           = proctrack/cgroup
+Prolog                  = (null)
+PrologEpilogTimeout     = 65534
+PrologSlurmctld         = (null)
+PrologFlags             = (null)
+PropagatePrioProcess    = 0
+PropagateResourceLimits = ALL
+PropagateResourceLimitsExcept = (null)
+RebootProgram           = (null)
+ReconfigFlags           = (null)
+RequeueExit             = (null)
+RequeueExitHold         = (null)
+ResumeFailProgram       = (null)
+ResumeProgram           = (null)
+ResumeRate              = 300 nodes/min
+ResumeTimeout           = 60 sec
+ResvEpilog              = (null)
+ResvOverRun             = 0 min
+ResvProlog              = (null)
+ReturnToService         = 2
+SchedulerParameters     = (null)
+SchedulerTimeSlice      = 30 sec
+SchedulerType           = sched/backfill
+ScronParameters         = (null)
+SelectType              = select/cons_tres
+SelectTypeParameters    = CR_CORE_MEMORY
+SlurmUser               = slurm(64030)
+SlurmctldAddr           = (null)
+SlurmctldDebug          = info
+SlurmctldHost[0]        = rs-atl1-0
+SlurmctldLogFile        = (null)
+SlurmctldPort           = 6817
+SlurmctldSyslogDebug    = (null)
+SlurmctldPrimaryOffProg = (null)
+SlurmctldPrimaryOnProg  = (null)
+SlurmctldTimeout        = 120 sec
+SlurmctldParameters     = (null)
+SlurmdDebug             = info
+SlurmdLogFile           = (null)
+SlurmdParameters        = (null)
+SlurmdPidFile           = /run/slurmd.pid
+SlurmdPort              = 6818
+SlurmdSpoolDir          = /var/lib/slurm/slurmd
+SlurmdSyslogDebug       = (null)
+SlurmdTimeout           = 300 sec
+SlurmdUser              = root(0)
+SlurmSchedLogFile       = (null)
+SlurmSchedLogLevel      = 0
+SlurmctldPidFile        = /run/slurmctld.pid
+SLURM_CONF              = /etc/slurm/slurm.conf
+SLURM_VERSION           = 23.11.4
+SrunEpilog              = (null)
+SrunPortRange           = 0-0
+SrunProlog              = (null)
+StateSaveLocation       = /var/lib/slurm/slurmctld
+SuspendExcNodes         = (null)
+SuspendExcParts         = (null)
+SuspendExcStates        = (null)
+SuspendProgram          = (null)
+SuspendRate             = 60 nodes/min
+SuspendTime             = INFINITE
+SuspendTimeout          = 30 sec
+SwitchParameters        = (null)
+SwitchType              = (null)
+TaskEpilog              = (null)
+TaskPlugin              = task/cgroup,task/affinity
+TaskPluginParam         = (null type)
+TaskProlog              = (null)
+TCPTimeout              = 2 sec
+TmpFS                   = /tmp
+TopologyParam           = (null)
+TopologyPlugin          = topology/default
+TrackWCKey              = No
+TreeWidth               = 16
+UsePam                  = No
+UnkillableStepProgram   = (null)
+UnkillableStepTimeout   = 60 sec
+VSizeFactor             = 0 percent
+WaitTime                = 0 sec
+X11Parameters           = (null)
+
+Cgroup Support Configuration:
+AllowedRAMSpace         = 100.0%
+AllowedSwapSpace        = 0.0%
+CgroupMountpoint        = /sys/fs/cgroup
+CgroupPlugin            = cgroup/v2
+ConstrainCores          = yes
+ConstrainDevices        = yes
+ConstrainRAMSpace       = yes
+ConstrainSwapSpace      = no
+EnableControllers       = no
+IgnoreSystemd           = no
+IgnoreSystemdOnFailure  = no
+MaxRAMPercent           = 100.0%
+MaxSwapPercent          = 100.0%
+MemorySwappiness        = (null)
+MinRAMSpace             = 30 MB
+
+MPI Plugins Configuration:
+PMIxCliTmpDirBase       = (null)
+PMIxCollFence           = (null)
+PMIxDebug               = 0
+PMIxDirectConn          = yes
+PMIxDirectConnEarly     = no
+PMIxDirectConnUCX       = no
+PMIxDirectSameArch      = no
+PMIxEnv                 = (null)
+PMIxFenceBarrier        = no
+PMIxNetDevicesUCX       = (null)
+PMIxTimeout             = 300
+PMIxTlsUCX              = (null)
+
+Slurmctld(primary) at rs-atl1-0 is UP
+```
+
+### A.5 `squeue` 与 `scontrol ping` <a id="ap5"></a>
+
+```
+# squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+```
+
+```
+# scontrol ping
+Slurmctld(primary) at rs-atl1-0 is UP
+```
 
 [↑ 返回目录](#top)
