@@ -1,0 +1,13 @@
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+[rank 0] GPU 0 pci=0000:83:00.0 numa=0 | 核 8 个 numa=[0] | 内存 membind=[0] → 对齐
+[rank 1] GPU 1 pci=0000:8b:00.0 numa=0 | 核 8 个 numa=[0] | 内存 membind=[0] → 对齐
+NUMA 对齐检查：OK（两张 GPU 在同一个 NUMA）；NCCL_IB_TC=104
+
+=== 2 张 GPU all_reduce（torch 2.14.1+rocm7.2，hip 7.2.53211）===
+   GiB   avg(s)  algbw(GB/s)  busbw(GB/s)  check
+     1    0.023       47.487       47.487  OK
+     2    0.045       47.623       47.623  OK
+     4    0.090       47.695       47.695  OK
