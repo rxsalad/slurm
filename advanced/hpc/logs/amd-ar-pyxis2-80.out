@@ -1,0 +1,4 @@
+[0] rs-hpc-mn-mi325x8-1: ROCR=0,1,2,3 物理= renderD129 renderD137 renderD145 renderD161 核=0-159
+[1] rs-hpc-mn-mi325x8-2: ROCR=0,1,2,3 物理= renderD129 renderD137 renderD145 renderD161 核=0-159
+slurmstepd-rs-hpc-mn-mi325x8-1: error: *** JOB 80 ON rs-hpc-mn-mi325x8-1 CANCELLED AT 2026-11-21T15:39:20 ***
+slurmstepd-rs-hpc-mn-mi325x8-1: error: *** STEP 80.1 ON rs-hpc-mn-mi325x8-1 CANCELLED AT 2026-11-21T15:39:20 ***

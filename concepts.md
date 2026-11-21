@@ -34,6 +34,8 @@
 | Slurm 架构/MUNGE/23.11 版本差异 | [basic-3-8vcpu-3-h100-concepts.md](basic-3-8vcpu-3-h100-concepts.md) | 组件与版本考古 |
 | 集群实操（CPU 集群） | [basic-hpc.md](basic-hpc.md) | OpenMPI/mpi4py/PMIx/Slurm 全链实验 |
 | 集群实操（异构 GPU 集群） | [advanced-roce.md](advanced-roce.md) | RoCE fabric、AllReduce 对照、容器透传（最新最全） |
+| Pyxis + Enroot（容器主流路线） | [pyxis-enroot-concepts.md](pyxis-enroot-concepts.md) | 原理：树内进程、镜像为什么要转换、核敏感性 |
+| 集群实操（Pyxis+Enroot 部署验收） | [advanced-roce-2.md](advanced-roce-2.md) | 部署流程、四要素全免实测、163.28 验收通过、坑 16-21 |
 
 [↑ 返回目录](#top)
 
@@ -201,7 +203,7 @@ GPU 选择信息怎么到 worker（六步链）：调度器挑卡→cgroup 白�
 
 外加：`--device=/dev/kfd` `/dev/dri` `/dev/infiniband`、`--network host`（RoCE GID/可达性在宿主栈，功能必需）、`--ipc host --shm-size`、`-e` 转发身份契约（不带值的 `-e` 从 client 环境转发）、⚠️ 续行符后不能写注释。
 
-**路线定位**：docker 手工透传 = 云上自建/单用户的务实路线；HPC 生产主流是 **Apptainer**（无守护进程、进程在作业 cgroup 内、限制天然生效）和 **Pyxis+Enroot**（`srun --container-image`）。**迁移验收标准：同实验跑出 ≥宿主机带宽且不需要透传清单**。
+**路线定位（✅ roce-2 已验收）**：docker 手工透传 = 云上自建/单用户的务实路线（**已降级备用**）；主流路线 **Pyxis+Enroot 已部署并验收通过**——同实验 **163.28 GB/s** 追平基线、**四要素全部不需要**（`--privileged` 是 docker namespace 的产物，非 RDMA 固有需求；相对编号天然正确；通道不塌缩；memlock 继承）、scancel 零残留。实测新变量：**容器内 NCCL 比宿主机吃核**——32 核 -29%，80 核回满（`--cpus-per-gpu=20` 是 MI325 的 enforce-binding 上限）；与 docker 的本质差别是"**限得住、也能显式放宽**"。（✅ advanced-roce-2）
 
 [↑ 返回目录](#top)
 
@@ -224,6 +226,10 @@ GPU 选择信息怎么到 worker（六步链）：调度器挑卡→cgroup 白�
 | 13 | dd 测挂载盘是 VFS 缓存速度 | 真实上传看 journalctl | advanced-roce 2.3 |
 | 14 | srun 吃 stdin（bash -s 喂脚本时） | 每个 srun 加 `</dev/null` | basic-concepts 3.8 |
 | 15 | 续行符 `\` 后写注释 | 注释单独成行 | advanced-roce 7.4-9 |
+| 16 | 往 slurm.conf 加 plugstack include → **5 台 slurmd 全起不来** | Slurm 自动读 sysconfdir/plugstack.conf，slurm.conf 零改动 | advanced-roce-2 1.4 |
+| 17 | pyxis 在头文件版本不符的机器上编译 | head 装 `libslurm-dev` 构建（spank.h 不在 plugins-dev 里），产物二进制全集群分发 | advanced-roce-2 1.2 |
+| 18 | `--cpus-per-gpu` 超 socket 核区 + enforce-binding → PENDING 永不排上 | MI325 上限 20（socket 核区 80 个） | advanced-roce-2 4.3 |
+| 19 | 对照实验不带占位作业 → 落错 socket 还当成功 | 提前必查探针行（物理卡/核/HCA 三者同 socket） | advanced-roce-2 4.3 |
 
 [↑ 返回目录](#top)
 
@@ -235,23 +241,23 @@ GPU 选择信息怎么到 worker（六步链）：调度器挑卡→cgroup 白�
 |---|---|---|---|
 | 1 | **b300x8-2 换到 fabric 宿主机** | 它是当前最大短板：跨节点只有 eth1（~1.5 GB/s）；换掉后 nvidia 分区才有 rail 感知 | 1.3 的 metadata 不再 400；B300 fabric AllReduce 对照 amd 组 |
 | 2 | **nccl-tests 基线**（all_reduce_perf 等） | 业界标准工具，比自写程序更能与外界对标；同时验证 `srun --mpi=pmix` 跑真 MPI 程序（装 openmpi） | 跑通 + 记录单机/跨节点基线 |
-| 3 | **Pyxis + Enroot 对照**（容器主流路线） | docker 透传已定稿，主流路线未测；23.11 支持 SPANK、编译即装 | 同实验 ≥163 GB/s **且不需要透传清单**（advanced-roce 7.4 的验收标准） |
-| 4 | **每条 rail 的裸 RDMA 基线**（ib_write_bw） | NCCL 163 GB/s 是聚合值；eth5 损坏后 socket0 只剩 3 条 rail 的影响需要分解 | 每 rail 带宽表，定位故障口影响 |
-| 5 | **topology.conf**（触发条件满足后） | b300x8-2 上 fabric 或任一分区加第 3 台时 | SLURM_TOPOLOGY_ADDR 与 leaf 一致；drain 一台后作业按 Topology 原因排队 |
-| 6 | **分布式训练真负载**（DDP/FSDP） | AllReduce 是合成基线；真负载含数据加载（host 内存热路径，`--mem-bind=local` 届时可能见效） | 吞吐曲线 + 各分区对照 |
-| 7 | checkpoint + `--signal=B:USR1@N` + `--requeue` | 长训练作业的容错标配 | 超时前存档、重排队续跑 |
+| 3 | **每条 rail 的裸 RDMA 基线**（ib_write_bw） | NCCL 163 GB/s 是聚合值；eth5 损坏后 socket0 只剩 3 条 rail 的影响需要分解 | 每 rail 带宽表，定位故障口影响 |
+| 4 | **topology.conf**（触发条件满足后） | b300x8-2 上 fabric 或任一分区加第 3 台时 | SLURM_TOPOLOGY_ADDR 与 leaf 一致；drain 一台后作业按 Topology 原因排队 |
+| 5 | **分布式训练真负载**（DDP/FSDP） | AllReduce 是合成基线；真负载含数据加载（host 内存热路径，`--mem-bind=local` 届时可能见效） | 吞吐曲线 + 各分区对照 |
+| 6 | checkpoint + `--signal=B:USR1@N` + `--requeue` | 长训练作业的容错标配 | 超时前存档、重排队续跑 |
+| 7 | **Pyxis 在 nvidia 分区（B300）对照** | amd 分区已验收；B300 无 fabric 双机，用 eth1 组先验机制（112 核/socket 的核上限待测） | 与宿主机 eth1 基线（1.47）对照 |
 
 ### 12.2 主流但未做的实践（工程补课清单）
 
 | 领域 | 主流做法 | 当前状态 / 建议 |
 |---|---|---|
 | **多用户** | 普通用户 + 全节点同名同 UID + sacctmgr association + `AccountingStorageEnforce=associations` + 配额 | 全 root 单用户；上多用户前：建用户、收 docker 权限（docker 组≈root）、按 medium-concepts 6.6 的清单走 |
-| **容器** | Apptainer / Pyxis+Enroot（进程在作业内） | docker 已定稿；按 12.1-3 迁移 |
-| **镜像分发** | 私有 registry（push 一次、各节点 pull 同一 digest） | 手动 pull（39.4 GB × 2）；节点多了必须上 registry，或 docker save/load 走共享盘 |
+| **容器** | Apptainer / Pyxis+Enroot（进程在作业内） | **Pyxis+Enroot 已部署验收通过**（roce-2，默认路线）；docker 降级备用；B300 分区对照未做（12.1-7） |
+| **镜像分发** | 私有 registry（push 一次、各节点 pull 同一 digest） | docker 镜像手动 pull（39.4 GB × 2）+ pyxis `.sqsh` 本地直转（28.4 GB × 2）；节点多了必须上 registry，各节点 enroot import 同一份 |
 | **会计库备份** | 定期 mysqldump（数据在 head 本地盘） | 未配；head 磁盘坏=历史丢 |
 | **MUNGE key 轮换** | 节点退役/合规时重生成分发 | 单集群无轮换记录 |
 | **AutoDetect** | nvml/rsmi 自动清点 GPU | Ubuntu 包无 gpu_nvml（NVIDIA 只能显式）；AMD 可试 rsmi（我们用显式） |
-| **Prolog/Epilog** | 作业前钩子检查/作业后清理（容器残留） | 未配；docker 路线下值得加清理型 Epilog |
+| **Prolog/Epilog** | 作业前钩子检查/作业后清理（容器残留） | 未配；pyxis 路线下值得加（清 `--container-name` 的根文件系统缓存，roce-2 5） |
 | **监控** | node_exporter/GPU exporter + 告警 | 未配（超出 Slurm 范畴，随规模补） |
 | **启动时序** | IB 端口激活慢于 slurmd 的防护 | 未测（rdma-concepts 9 #9）；重启一台节点即验 |
 | **RDMA 调优** | NCCL_IB_QPS_PER_CONNECTION / NCCL_P2P_CHUNKSIZE 等按硬件调 | 未做；参照 DO 文档"实测低于理论值"的建议项 |

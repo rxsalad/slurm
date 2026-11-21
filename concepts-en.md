@@ -34,6 +34,8 @@
 | Slurm architecture/MUNGE/23.11 version archaeology | [basic-3-8vcpu-3-h100-concepts.md](basic-3-8vcpu-3-h100-concepts.md) | components and version differences |
 | Cluster practice (CPU cluster) | [basic-hpc.md](basic-hpc.md) | full OpenMPI/mpi4py/PMIx/Slurm chain |
 | Cluster practice (heterogeneous GPU cluster) | [advanced-roce.md](advanced-roce.md) | RoCE fabric, AllReduce comparisons, container passthrough (newest, fullest) |
+| Pyxis + Enroot (the mainstream container route) | [pyxis-enroot-concepts.md](pyxis-enroot-concepts.md) | principles: in-tree processes, why image conversion, core sensitivity |
+| Cluster practice (Pyxis+Enroot deployment & acceptance) | [advanced-roce-2.md](advanced-roce-2.md) | deployment, all four docker essentials disproven, 163.28 acceptance, pitfalls 16-21 |
 
 [↑ Back to TOC](#top)
 
@@ -201,7 +203,7 @@ How GPU-selection information reaches the worker (six-step chain): the scheduler
 
 Plus: `--device=/dev/kfd` `/dev/dri` `/dev/infiniband`, `--network host` (RoCE GIDs/reachability live on the host stack — functional necessity), `--ipc host --shm-size`, `-e` forwarding of the identity contract (value-less `-e` forwards from the client environment), ⚠️ no comments after line-continuation backslashes.
 
-**Route positioning**: docker manual passthrough = the pragmatic route for self-built cloud / single-user clusters; the HPC production mainstream is **Apptainer** (no daemon, processes inside the job cgroup, limits apply natively) and **Pyxis+Enroot** (`srun --container-image`). **Migration acceptance criterion: the same experiment must reach ≥ bare-metal bandwidth without the passthrough list.**
+**Route positioning (✅ accepted, roce-2)**: docker manual passthrough = the pragmatic route for self-built cloud / single-user clusters (**now demoted to fallback**); the mainstream route **Pyxis+Enroot is deployed and has passed acceptance** — the same experiment reached **163.28 GB/s** matching the baseline, with **none of the four essentials needed** (`--privileged` is a docker-namespace artifact, not an RDMA requirement; relative indices are naturally correct; channels don't collapse; memlock is inherited) and zero scancel orphans. Newly measured variable: **in-container NCCL is hungrier for cores than bare metal** — 32 cores loses 29%, 80 cores restores full bandwidth (`--cpus-per-gpu=20` is the MI325 enforce-binding cap); the essential difference from docker is "**restrictable, yet also explicitly relaxable**". (✅ advanced-roce-2)
 
 [↑ Back to TOC](#top)
 
@@ -224,6 +226,10 @@ Plus: `--device=/dev/kfd` `/dev/dri` `/dev/infiniband`, `--network host` (RoCE G
 | 13 | dd on the mount measures VFS cache speed | real upload rates in journalctl | advanced-roce 2.3 |
 | 14 | srun eats stdin (when feeding a script via bash -s) | add `</dev/null` to every srun | basic-concepts 3.8 |
 | 15 | comments after a `\` continuation | comments on their own lines | advanced-roce 7.4-9 |
+| 16 | adding a plugstack include to slurm.conf → **all 5 slurmd fail to start** | Slurm auto-reads sysconfdir/plugstack.conf; slurm.conf needs zero changes | advanced-roce-2 1.4 |
+| 17 | building pyxis on a machine with mismatched headers | build on head with `libslurm-dev` (spank.h is not in plugins-dev); distribute the binary cluster-wide | advanced-roce-2 1.2 |
+| 18 | `--cpus-per-gpu` exceeding the socket core range + enforce-binding → forever PENDING | MI325 cap is 20 (socket range is 80 cores) | advanced-roce-2 4.3 |
+| 19 | running a comparison without a placeholder job → lands on the wrong socket yet looks successful | always check the probe line first (physical GPUs / cores / HCA on the same socket) | advanced-roce-2 4.3 |
 
 [↑ Back to TOC](#top)
 
@@ -235,23 +241,23 @@ Plus: `--device=/dev/kfd` `/dev/dri` `/dev/infiniband`, `--network host` (RoCE G
 |---|---|---|---|
 | 1 | **move b300x8-2 to a fabric hypervisor** | its biggest weakness: only eth1 inter-node (~1.5 GB/s); after the move the nvidia partition gains rail awareness | 1.3's metadata stops returning 400; B300 fabric AllReduce compared against the amd group |
 | 2 | **nccl-tests baseline** (all_reduce_perf etc.) | the industry-standard tool, more comparable externally than hand-written programs; also verifies `srun --mpi=pmix` with a real MPI program (install openmpi) | runs + records single-node/cross-node baselines |
-| 3 | **Pyxis + Enroot comparison** (the mainstream container route) | docker passthrough is finalized; the mainstream route is untested; 23.11 supports SPANK, compile and install | the same experiment ≥163 GB/s **without the passthrough list** (the acceptance criterion in advanced-roce 7.4) |
-| 4 | **raw RDMA baseline per rail** (ib_write_bw) | NCCL's 163 GB/s is an aggregate; the impact of the dead eth5 (socket0 down to 3 rails) needs decomposition | a per-rail bandwidth table; locate the dead pair's impact |
-| 5 | **topology.conf** (once trigger conditions are met) | when b300x8-2 gets fabric or any partition reaches a 3rd node | SLURM_TOPOLOGY_ADDR matches the leaf; after draining one node jobs queue with a Topology reason |
-| 6 | **real distributed training workload** (DDP/FSDP) | AllReduce is a synthetic baseline; real workloads add data loading (a host-memory hot path where `--mem-bind=local` may then matter) | throughput curves + per-partition comparison |
-| 7 | checkpoint + `--signal=B:USR1@N` + `--requeue` | the standard fault-tolerance setup for long training jobs | checkpoint before timeout; resume after requeue |
+| 3 | **raw RDMA baseline per rail** (ib_write_bw) | NCCL's 163 GB/s is an aggregate; the impact of the dead eth5 (socket0 down to 3 rails) needs decomposition | a per-rail bandwidth table; locate the dead pair's impact |
+| 4 | **topology.conf** (once trigger conditions are met) | when b300x8-2 gets fabric or any partition reaches a 3rd node | SLURM_TOPOLOGY_ADDR matches the leaf; after draining one node jobs queue with a Topology reason |
+| 5 | **real distributed training workload** (DDP/FSDP) | AllReduce is a synthetic baseline; real workloads add data loading (a host-memory hot path where `--mem-bind=local` may then matter) | throughput curves + per-partition comparison |
+| 6 | checkpoint + `--signal=B:USR1@N` + `--requeue` | the standard fault-tolerance setup for long training jobs | checkpoint before timeout; resume after requeue |
+| 7 | **Pyxis on the nvidia partition (B300)** | the amd partition is accepted; B300 has no fabric pair, so use the eth1 group to validate the mechanism first (core cap at 112 cores/socket TBD) | compare against the bare-metal eth1 baseline (1.47) |
 
 ### 12.2 Mainstream practices not yet adopted (engineering backlog)
 
 | Area | Mainstream practice | Current state / recommendation |
 |---|---|---|
 | **Multi-user** | regular users + same name/UID on all nodes + sacctmgr associations + `AccountingStorageEnforce=associations` + quotas | all-root single user; before multi-user: create users, revoke docker access (docker group ≈ root), follow medium-concepts 6.6's checklist |
-| **Containers** | Apptainer / Pyxis+Enroot (processes inside the job) | docker finalized; migrate per 12.1-3 |
-| **Image distribution** | a private registry (push once, pull the same digest everywhere) | manual pulls (39.4 GB × 2); with more nodes a registry becomes mandatory, or docker save/load via shared storage |
+| **Containers** | Apptainer / Pyxis+Enroot (processes inside the job) | **Pyxis+Enroot deployed and accepted** (roce-2, the default route); docker demoted to fallback; the B300-partition comparison is not done (12.1-7) |
+| **Image distribution** | a private registry (push once, pull the same digest everywhere) | docker images pulled manually (39.4 GB × 2) + pyxis `.sqsh` converted locally (28.4 GB × 2); with more nodes a registry becomes mandatory, with per-node enroot import of the same copy |
 | **Accounting backups** | periodic mysqldump (data lives on head's local disk) | none yet; head disk failure = history lost |
 | **MUNGE key rotation** | regenerate and redistribute on node retirement / compliance events | no rotation record on this cluster |
 | **AutoDetect** | nvml/rsmi auto-inventory of GPUs | the Ubuntu package lacks gpu_nvml (NVIDIA: explicit only); AMD could try rsmi (we use explicit) |
-| **Prolog/Epilog** | pre-job hooks / post-job cleanup (container orphans) | none; with the docker route a cleanup Epilog is worth adding |
+| **Prolog/Epilog** | pre-job hooks / post-job cleanup (container orphans) | none; worth adding on the pyxis route (cleans `--container-name` rootfs caches, roce-2 5) |
 | **Monitoring** | node_exporter/GPU exporters + alerting | none (outside Slurm's scope; add with scale) |
 | **Startup ordering** | guard against IB ports activating slower than slurmd | untested (rdma-concepts 9 #9); rebooting one node verifies it |
 | **RDMA tuning** | NCCL_IB_QPS_PER_CONNECTION / NCCL_P2P_CHUNKSIZE tuned per hardware | not done; see the DO document's advice for "measured below theoretical" |
