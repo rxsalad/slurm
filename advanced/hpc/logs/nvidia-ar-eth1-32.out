@@ -1,0 +1,712 @@
+[0] rs-hpc-mn-b300x8-1: CUDA=0,1,2,3 GPU 0: NVIDIA B300 SXM6 AC (UUID: GPU-d34a5386-e775-d319-244c-309dd9a9bf0e) GPU 1: NVIDIA B300 SXM6 AC (UUID: GPU-e8791da6-8caf-cd8a-aa6f-10fe703639bb) GPU 2: NVIDIA B300 SXM6 AC (UUID: GPU-0c1da998-cced-724f-d6c1-cc9fdcc9d959) GPU 3: NVIDIA B300 SXM6 AC (UUID: GPU-4fc39624-d477-9a0e-3511-b34f97dd0f72)  核=0-31
+[1] rs-hpc-mn-b300x8-2: CUDA=0,1,2,3 GPU 0: NVIDIA B300 SXM6 AC (UUID: GPU-86bbc1ab-18e4-00d8-518c-bd65327a0538) GPU 1: NVIDIA B300 SXM6 AC (UUID: GPU-46fedd5c-ddf5-d801-69ab-78059d01ce48) GPU 2: NVIDIA B300 SXM6 AC (UUID: GPU-fa5e915e-98fc-ebcc-3461-b8f037d08c6b) GPU 3: NVIDIA B300 SXM6 AC (UUID: GPU-a92062b4-312f-ed02-ee5a-43a81f083d63)  核=0-31
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+W1121 02:06:53.789000 19999 torch/distributed/run.py:982] 
+W1121 02:06:53.789000 19999 torch/distributed/run.py:982] *****************************************
+W1121 02:06:53.789000 19999 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1121 02:06:53.789000 19999 torch/distributed/run.py:982] *****************************************
+W1121 02:06:53.953000 18261 torch/distributed/run.py:982] 
+W1121 02:06:53.953000 18261 torch/distributed/run.py:982] *****************************************
+W1121 02:06:53.953000 18261 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1121 02:06:53.953000 18261 torch/distributed/run.py:982] *****************************************
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.15.0/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Bootstrap: Using eth1:10.120.0.11<0>
+rs-hpc-mn-b300x8-1:20015:20031 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object filers-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+: No such file or directory
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Bootstrap: Using eth1:10.120.0.11<0>
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Bootstrap: Using eth1:10.120.0.11<0>
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Bootstrap: Using eth1:10.120.0.11<0>
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.11<0> [1]eth10:fd02:0:0:177::1<0> [2]eth11:fd02:0:0:17f::1<0> [3]eth12:fd02:0:0:174::1<0> [4]eth13:fd02:0:0:175::1<0> [5]eth14:fd02:0:0:172::1<0> [6]eth15:fd02:0:0:173::1<0> [7]eth16:fd02:0:0:170::1<0> [8]eth17:fd02:0:0:171::1<0>
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.11<0> [1]eth10:fd02:0:0:177::1<0> [2]eth11:fd02:0:0:17f::1<0> [3]eth12:fd02:0:0:174::1<0> [4]eth13:fd02:0:0:175::1<0> [5]eth14:fd02:0:0:172::1<0> [6]eth15:fd02:0:0:173::1<0> [7]eth16:fd02:0:0:170::1<0> [8]eth17:fd02:0:0:171::1<0>
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.11<0> [1]eth10:fd02:0:0:177::1<0> [2]eth11:fd02rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.11<0> [1]eth10:fd02:0:0:177::1<0> [2]eth11:fd02:0:0:17f::1<0> [3]eth12:fd02:0:0:174::1<0> [4]eth13:fd02:0:0:175::1<0> [5]eth14:fd02:0:0:172::1<0> [6]eth15:fd02:0:0:173::1<0> [:0:0:17f::1<0> [3]eth12:fd02:0:0:174::1<0> [4]eth13:fd02:0:0:175::1<0> [5]eth14:fd02:0:0:172::1<0> [6]eth15:fd02:0:0:173::1<0> [7]eth16:fd02:0:0:170::1<0> [8]eth17:fd02:0:0:171::1<0>
+7]eth16:fd02:0:0:170::1<0> [8]eth17:fd02:0:0:171::1<0>
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object filers-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: No such file or directory
+: (nil)
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGinrs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+: (nil)
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO [Rank 2] ncclCommInitRankConfig comm 0x43b40ab0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 95000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO [Rank 1] ncclCommInitRankConfig comm 0x29b8dad0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 8d000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x29083d10 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 85000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO [Rank 3] ncclCommInitRankConfig comm 0x2dad8b00 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 9d000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Bootstrap: Using eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Bootstrap: Using eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Bootstrap: Using eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO cudaDriverVersion 13000
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Bootstrap: Using eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NCCL version 2.30.7+cuda13.3
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NCCL git version HEAD a5187fa2e
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Comm config Comm name set to 0
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO [Rank 4] ncclCommInitRankConfig comm 0x169c6240 rank 4 nranks 8 cudaDev 0 nvmlDev 0 busId 85000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO [Rank 6] ncclCommInitRankConfig comm 0x3fcac720 rank 6 nranks 8 cudaDev 2 nvmlDev 2 busId 95000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO transport/net_ib/init.cc:526 (ncclIbInit) -> 3
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Failed to initialize NET plugin IB
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NET/Socket : Using [0]eth1:10.120.0.12<0>
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Initialized NET plugin Socket
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Assigned NET plugin Socket to comm
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO RMA/Plugin: Failed to initialize any plugin
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO GIN/Plugin: Failed to initialize any GIN plugin
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Using network Socket
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO [Rank 7] ncclCommInitRankConfig comm 0x42d4c710 rank 7 nranks 8 cudaDev 3 nvmlDev 3 busId 9d000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO [Rank 5] ncclCommInitRankConfig comm 0x1a92dd20 rank 5 nranks 8 cudaDev 1 nvmlDev 1 busId 8d000 commId 0x68236923c391acb1 - Init START
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Bootstrap timings total 1.441255 (create 0.000028, send 0.000085, recv 1.063622, ring 0.375172, delay 0.000000)
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Bootstrap timings total 1.462060 (create 0.000032, send 0.000095, recv 0.020779, ring 1.440824, delay 0.000001)
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Bootstrap timings total 1.448575 (create 0.000027, send 0.000079, recv 0.000067, ring 0.062274, delay 0.000000)
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Bootstrap timings total 1.461660 (create 0.000028, send 0.000082, recv 0.000094, ring 1.447579, delay 0.000000)
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO MNNVL busId 0x9d000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO MNNVL busId 0x85000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO MNNVL busId 0x95000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO MNNVL busId 0x8d000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Bootstrap timings total 0.067812 (create 0.000054, send 0.001358, recv 0.002373, ring 0.061433, delay 0.000001)
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Bootstrap timings total 0.257908 (create 0.000035, send 0.000740, recv 0.194832, rirs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Bootstrap timings total 0.010068 (create 0.000087, send 0.001839, recv 0.005592, ring 0.001983, delay 0.000001)
+ng 0.002056, delay 0.000001)
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Bootstrap timings total 0.379184 (create 0.000065, send 0.000874, recv 0.372720, ring 0.003929, delay 0.000001)
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO MNNVL busId 0x9d000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO MNNVL busId 0x8d000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO MNNVL busId 0x95000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO MNNVL busId 0x85000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x80
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NVLS multicast support is available on dev 3
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NVLS multicast support is available on dev 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NVLS multicast support is available on dev 0
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NVLS multicast support is available on dev 1
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Rank 3: 9 Net devices
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Rank 3: 0 CollNet devices
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Rank 2: 9 Net devices
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Rank 2: 0 CollNet devices
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Rank 0: 9 Net devices
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Rank 0: 0 CollNet devices
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Rank 1: 9 Net devices
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Rank 1: 0 CollNet devices
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NVLS multicast support is available on dev 0
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Rank 4: 1 Net devices
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Rank 4: 0 CollNet devices
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NVLS multicast support is available on dev 3
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Rank 7: 1 Net devices
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Rank 7: 0 CollNet devices
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NVLS multicast support is available on dev 2
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 0-31. (GPU affinity = 0-111 ; CPU affinity = 0-31).
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NVLS multicast support is available on dev 1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Rank 6: 1 Net devices
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Rank 6: 0 CollNet devices
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Rank 5: 1 Net devices
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Rank 5: 0 CollNet devices
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO comm 0x2dad8b00 rank 3 nRanks 8 nNodes 2 localRanks 4 localRank 3 MNNVL 0
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO NVLS Head  0:  0  4
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Trees [0] -1/-1/-1->3->2 [1] -1/-1/-1->3->2
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO comm 0x42d4c710 rank 7 nRanks 8 nNodes 2 localRanks 4 localRank 3 MNNVL 0
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO comm 0x3fcac720 rank 6 nRanks 8 nNodes 2 localRanks 4 localRank 2 MNNVL 0
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO comm 0x1a92dd20 rank 5 nRanks 8 nNodes 2 localRanks 4 localRank 1 MNNVL 0
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO comm 0x169c6240 rank 4 nRanks 8 nNodes 2 localRanks 4 localRank 0 MNNVL 0
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Trees [0] -1/-1/-1->7->6 [1] -1/-1/-1->7->6
+rs-hpc-mn-b300x8-1:20018:20036 [0] NCCL INFO [Proxy Service] Device 3 CPU core 1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Local Net device counts across ranks: min 1 max 9
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO comm 0x43b40ab0 rank 2 nRanks 8 nNodes 2 localRanks 4 localRank 2 MNNVL 0
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO comm 0x29b8dad0 rank 1 nRanks 8 nNodes 2 localRanks 4 localRank 1 MNNVL 0
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Rank 4 has 1 local Net devices (max 9).
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Rank 5 has 1 local Net devices (max 9).
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Rank 6 has 1 local Net devices (max 9).
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Trees [0] 7/-1/-1->6->5 [1] 7/-1/-1->6->5
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Trees [0] 6/-1/-1->5->4 [1] 6/-1/-1->5->4
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Trees [0] 5/-1/-1->4->0 [1] 5/0/-1->4->-1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Rank 7 has 1 local Net devices (max 9).
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Detected mixed local Net device counts across ranks (min 1, max 9). Ignoring due to NCCL_IGNORE_NET_MISMATCH.
+rs-hpc-mn-b300x8-1:20018:20036 [3] NCCL INFO proxy listening socket at 10.120.0.11<41793>
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO comm 0x29083d10 rank 0 nRanks 8 nNodes 2 localRanks 4 localRank 0 MNNVL 0
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO NVLS Head  0:  0  4
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO NVLS Head  0:  0  4
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NVLS tuning: nChannels 32 chunkSize 131072 treeMaxChunkSize 131072
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Trees [0] 3/-1/-1->2->1 [1] 3/-1/-1->2->1
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Trees [0] 2/-1/-1->1->0 [1] 2/-1/-1->1->0
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO NVLS Head  0:  0  4
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Channel 00/02 : 0 3 2 1 4 7 6 5
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Channel 01/02 : 0 3 2 1 4 7 6 5
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Trees [0] 1/4/-1->0->-1 [1] 1/-1/-1->0->4
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared ors-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+bject file: No such file or directory
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared ors-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+bject file: No such file or directory
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 8
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-1:20018:20037 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18276:18301 [0] NCCL INFO [Proxy Service] Device 0 CPU core 13
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+rs-hpc-mn-b300x8-2:18276:18301 [0] NCCL INFO proxy listening socket at 10.120.0.12<57305>
+rs-hpc-mn-b300x8-1:20015:20040 [0] NCCL INFO [Proxy Service] Device 0 CPU core 21
+rs-hpc-mn-b300x8-1:20015:20040 [0] NCCL INFO proxy listening socket at 10.120.0.11<58705>
+rs-hpc-mn-b300x8-2:18279:18297 [0] NCCL INFO [Proxy Service] Device 3 CPU core 18
+rs-hpc-mn-b300x8-1:20017:20038 [0] NCCL INFO [Proxy Service] Device 2 CPU core 7
+rs-hpc-mn-b300x8-2:18279:18297 [3] NCCL INFO proxy listening socket at 10.120.0.12<39077>
+rs-hpc-mn-b300x8-2:18277:18299 [0] NCCL INFO [Proxy Service] Device 1 CPU core 7
+rs-hpc-mn-b300x8-1:20016:20039 [0] NCCL INFO [Proxy Service] Device 1 CPU core 3
+rs-hpc-mn-b300x8-2:18277:18299 [1] NCCL INFO proxy listening socket at 10.120.0.12<45955>
+rs-hpc-mn-b300x8-1:20016:20039 [1] NCCL INFO proxy listening socket at 10.120.0.11<38863>
+rs-hpc-mn-b300x8-2:18278:18298 [0] NCCL INFO [Proxy Service] Device 2 CPU core 1
+rs-hpc-mn-b300x8-1:20017:20041 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 8
+rs-hpc-mn-b300x8-1:20015:20043 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 22
+rs-hpc-mn-b300x8-2:18278:18298 [2] NCCL INFO proxy listening socket at 10.120.0.12<59593>
+rs-hpc-mn-b300x8-1:20017:20038 [2] NCCL INFO proxy listening socket at 10.120.0.11<45083>
+rs-hpc-mn-b300x8-2:18277:18303 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 8
+rs-hpc-mn-b300x8-1:20016:20042 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 4
+rs-hpc-mn-b300x8-2:18279:18300 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 20
+rs-hpc-mn-b300x8-2:18276:18304 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 14
+rs-hpc-mn-b300x8-2:18278:18302 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 5
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO CC Off, workFifoBytes 1048576
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO ncclCommInitRankConfig comm 0x2dad8b00 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 9d000 commId 0x68236923c391acb1 - Init COMPLETE
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO ncclCommInitRankConfig comm 0x29b8dad0 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 8drs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 3 nranks 8 total 2.83 (kernels 0.33, al000 commId 0x68236923c391acb1 - Init COMPLETE
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO ncclCommInitRankConfig comm 0x29083d10 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 85rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO ncclCommInitRankConfig comm 0x43b40ab0 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 95loc 0.17, bootstrap 1.44, allgathers 0.18, topo 0.41, graphs 0.01, connections 0.29, rest 0.00)
+000 commId 0x68236923c391acb1 - Init COMPLETE
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 8 total 2.83 (kernels 0.32, al000 commId 0x68236923c391acb1 - Init COMPLETE
+loc 0.16, bootstrap 1.46, allgathers 0.18, topo 0.41, graphs 0.01, connections 0.29, rest 0.01)
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 8 total 2.84 (kernels 0.33, alrs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 2 nranks 8 total 2.83 (kernels 0.33, alloc 0.17, bootstrap 1.45, allgathers 0.18, topo 0.41, graphs 0.01, connections 0.29, rest 0.01)
+loc 0.15, bootstrap 1.46, allgathers 0.18, topo 0.41, graphs 0.01, connections 0.29, rest 0.01)
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Channel 00/0 : 2[2] -> 3[3] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Channel 01/0 : 2[2] -> 3[3] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Channel 00/0 : 1[1] -> 2[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Channel 01/0 : 1[1] -> 2[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20016:20016 [1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20018:20018 [3] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Channel 00/0 : 2[2] -> 1[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20017:20017 [2] NCCL INFO Channel 01/0 : 2[2] -> 1[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-1:20015:20049 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 22
+
+[2026-11-21 02:07:01] rs-hpc-mn-b300x8-1:20015:20040 [0] misc/socket.cc:137 (ncclSocketListen) NCCL WARN Call to bind failed: Cannot assign requested address
+rs-hpc-mn-b300x8-1:20015:20040 [0] NCCL INFO transport/net_socket.cc:424 (ncclNetSocketListen) -> 2
+rs-hpc-mn-b300x8-1:20015:20040 [0] NCCL INFO transport/net.cc:810 (recvProxySetup) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO transport/net.cc:375 (recvSetup) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO transport.cc:34 (selectTransport) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO transport.cc:174 (ncclTransportP2pSetup) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO transport/generic.cc:60 (ncclTransportTreeConnect) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO group.cc:158 (ncclCollPreconnect) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO group.cc:220 (ncclCollPreconnectFunc) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO group.cc:79 (ncclAsyncJobMain) -> 2 [Async thread]
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO group.cc:678 (groupLaunch) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO group.cc:862 (ncclGroupEndInternal) -> 2
+rs-hpc-mn-b300x8-1:20015:20015 [0] NCCL INFO enqueue.cc:3164 (ncclEnqueueCheck) -> 2
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/mnt/ds/hpc/torch_allreduce_roce.py", line 19, in <module>
+[rank0]:     dist.barrier()
+[rank0]:   File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/c10d_logger.py", line 83, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py", line 6607, in barrier
+[rank0]:     work = group.barrier(opts=opts)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: RuntimeError: NCCL Barrier failed: unhandled system error (run with NCCL_DEBUG=INFO for details) 
+[rank0]: NCCL Last Error: Call to bind failed: Cannot assign requested address
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO 2 coll channels, 2 collnet channels, 32 nvls channels, 2 p2p channels, 1 p2p channels per peer
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 1
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO ncclCommInitRankConfig comm 0x3fcac720 rank 6 nranks 8 cudaDev 2 nvmlDev 2 busId 95rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO ncclCommInitRankConfig comm 0x42d4c710 rank 7 nranks 8 cudaDev 3 nvmlDev 3 busId 9d000 commId 0x68236923c391acb1 - Init COMPLETE
+000 commId 0x68236923c391acb1 - Init COMPLETE
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclCommInitRankConfig comm 0x169c6240 rank 4 nranks 8 cudaDev 0 nvmlDev 0 busId 85rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 6 nranks 8 total 2.31 (kernels 0.42, alrs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 8 total 2.19 (kernels 0.48, al000 commId 0x68236923c391acb1 - Init COMPLETE
+loc 0.11, bootstrap 0.26, allgathers 0.01, topo 0.59, graphs 0.00, connections 0.92, rest 0.00)
+loc 0.11, bootstrap 0.07, allgathers 0.01, topo 0.59, graphs 0.00, connections 0.89, rest 0.03)
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 8 total 2.40 (kernels 0.39, alloc 0.11, bootstrap 0.38, allgathers 0.01, topo 0.59, graphs 0.00, connections 0.89, rest 0.03)
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO ncclCommInitRankConfig comm 0x1a92dd20 rank 5 nranks 8 cudaDev 1 nvmlDev 1 busId 8d000 commId 0x68236923c391acb1 - Init COMPLETE
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 5 nranks 8 total 2.15 (kernels 0.47, alloc 0.14, bootstrap 0.01, allgathers 0.01, topo 0.59, graphs 0.00, connections 0.89, rest 0.03)
+W1121 02:07:02.094000 19999 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 20016 closing signal SIGTERM
+W1121 02:07:02.095000 19999 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 20017 closing signal SIGTERM
+W1121 02:07:02.095000 19999 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 20018 closing signal SIGTERM
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Channel 00/0 : 4[0] -> 5[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Channel 01/0 : 4[0] -> 5[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Channel 00/0 : 5[1] -> 6[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Channel 01/0 : 5[1] -> 6[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Channel 00/0 : 6[2] -> 7[3] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Channel 01/0 : 6[2] -> 7[3] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Channel 00/0 : 7[3] -> 6[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Channel 00/0 : 5[1] -> 4[0] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18279:18279 [3] NCCL INFO Channel 01/0 : 7[3] -> 6[2] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18277:18277 [1] NCCL INFO Channel 01/0 : 5[1] -> 4[0] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Channel 00/0 : 6[2] -> 5[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18278:18278 [2] NCCL INFO Channel 01/0 : 6[2] -> 5[1] via P2P/CUMEM
+rs-hpc-mn-b300x8-2:18276:18310 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 14
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Channel 00/0 : 0[0] -> 4[0] [receive] via NET/Socket/0
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Channel 01/0 : 0[0] -> 4[0] [receive] via NET/Socket/0
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Channel 00/0 : 4[0] -> 0[0] [send] via NET/Socket/0
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO Channel 01/0 : 4[0] -> 0[0] [send] via NET/Socket/0
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (1/34) after sleep for 100 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (2/34) after sleep for 200 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (3/34) after sleep for 300 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (4/34) after sleep for 400 msec
+E1121 02:07:02.838000 19999 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 0 (pid: 20015) of binary: /opt/torch-2.15.0/bin/python3
+Traceback (most recent call last):
+  File "/opt/torch-2.15.0/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/mnt/ds/hpc/torch_allreduce_roce.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-21_02:07:02
+  host      : rs-hpc-mn-b300x8-1
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 20016)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 20016
+[2]:
+  time      : 2026-11-21_02:07:02
+  host      : rs-hpc-mn-b300x8-1
+  rank      : 2 (local_rank: 2)
+  exitcode  : -15 (pid: 20017)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 20017
+[3]:
+  time      : 2026-11-21_02:07:02
+  host      : rs-hpc-mn-b300x8-1
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 20018)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 20018
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-21_02:07:02
+  host      : rs-hpc-mn-b300x8-1
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 20015) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (5/34) after sleep for 500 msec
+srun: error: rs-hpc-mn-b300x8-1: task 0: Exited with exit code 1
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (6/34) after sleep for 600 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (7/34) after sleep for 700 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (8/34) after sleep for 800 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (9/34) after sleep for 900 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (10/34) after sleep for 1000 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (11/34) after sleep for 1100 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (12/34) after sleep for 1200 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (13/34) after sleep for 1300 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (14/34) after sleep for 1400 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (15/34) after sleep for 1500 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (16/34) after sleep for 1600 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (17/34) after sleep for 1700 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (18/34) after sleep for 1800 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (19/34) after sleep for 1900 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (20/34) after sleep for 2000 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (21/34) after sleep for 2100 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (22/34) after sleep for 2200 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (23/34) after sleep for 2300 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (24/34) after sleep for 2400 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (25/34) after sleep for 2500 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (26/34) after sleep for 2600 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (27/34) after sleep for 2700 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (28/34) after sleep for 2800 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (29/34) after sleep for 2900 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (30/34) after sleep for 3000 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (31/34) after sleep for 3100 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (32/34) after sleep for 3200 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (33/34) after sleep for 3300 msec
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, retrying (34/34) after sleep for 3400 msec
+
+[2026-11-21 02:08:01] rs-hpc-mn-b300x8-2:18276:18276 [0] os/linux.cc:289 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, exceeded error retry count after 35 attempts
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO misc/socket.cc:434 (socketProgressState) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO misc/socket.cc:484 (ncclSocketConnect) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO bootstrap.cc:992 (socketConnect) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO bootstrap.cc:1003 (bootstrapSend) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO transport.cc:193 (ncclTransportP2pSetup) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO transport/generic.cc:60 (ncclTransportTreeConnect) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO group.cc:158 (ncclCollPreconnect) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO group.cc:220 (ncclCollPreconnectFunc) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO group.cc:79 (ncclAsyncJobMain) -> 6 [Async thread]
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO group.cc:678 (groupLaunch) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO group.cc:862 (ncclGroupEndInternal) -> 6
+rs-hpc-mn-b300x8-2:18276:18276 [0] NCCL INFO enqueue.cc:3164 (ncclEnqueueCheck) -> 6
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/mnt/ds/hpc/torch_allreduce_roce.py", line 19, in <module>
+[rank4]:     dist.barrier()
+[rank4]:   File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/c10d_logger.py", line 83, in wrapper
+[rank4]:     return func(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py", line 6607, in barrier
+[rank4]:     work = group.barrier(opts=opts)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]: RuntimeError: NCCL Barrier failed: remote process exited or there was a network error 
+[rank4]: NCCL Last Error: ncclOsSocketPollConnect: connect to 10.120.0.11<44445> returned Connection refused, exceeded error retry count after 35 attempts
+W1121 02:08:02.636000 18261 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 18277 closing signal SIGTERM
+W1121 02:08:02.636000 18261 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 18278 closing signal SIGTERM
+W1121 02:08:02.636000 18261 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 18279 closing signal SIGTERM
+E1121 02:08:04.158000 18261 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 0 (pid: 18276) of binary: /opt/torch-2.15.0/bin/python3
+Traceback (most recent call last):
+  File "/opt/torch-2.15.0/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/opt/torch-2.15.0/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/mnt/ds/hpc/torch_allreduce_roce.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-21_02:08:04
+  host      : rs-hpc-mn-b300x8-2
+  rank      : 5 (local_rank: 1)
+  exitcode  : -15 (pid: 18277)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 18277
+[2]:
+  time      : 2026-11-21_02:08:04
+  host      : rs-hpc-mn-b300x8-2
+  rank      : 6 (local_rank: 2)
+  exitcode  : -15 (pid: 18278)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 18278
+[3]:
+  time      : 2026-11-21_02:08:04
+  host      : rs-hpc-mn-b300x8-2
+  rank      : 7 (local_rank: 3)
+  exitcode  : -15 (pid: 18279)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 18279
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-21_02:08:02
+  host      : rs-hpc-mn-b300x8-2
+  rank      : 4 (local_rank: 0)
+  exitcode  : 1 (pid: 18276) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: rs-hpc-mn-b300x8-2: task 1: Exited with exit code 1

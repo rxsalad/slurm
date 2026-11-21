@@ -1,0 +1,910 @@
+[0] rs-hpc-mn-mi325x8-1: ROCR=0,1,2,3 物理= renderD129 renderD137 renderD145 renderD153 核=0-31
+[1] rs-hpc-mn-mi325x8-2: ROCR=0,1,2,3 物理= renderD129 renderD137 renderD145 renderD153 核=0-31
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+W1121 01:59:41.628000 18737 torch/distributed/run.py:982] 
+W1121 01:59:41.628000 18737 torch/distributed/run.py:982] *****************************************
+W1121 01:59:41.628000 18737 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1121 01:59:41.628000 18737 torch/distributed/run.py:982] *****************************************
+W1121 01:59:41.646000 20067 torch/distributed/run.py:982] 
+W1121 01:59:41.646000 20067 torch/distributed/run.py:982] *****************************************
+W1121 01:59:41.646000 20067 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1121 01:59:41.646000 20067 torch/distributed/run.py:982] *****************************************
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/opt/torch-2.14.1/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1121 01:59:44.361992166 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Kernel version: 6.8.0-147-generic
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-1:20073:20073 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+[rank4]:[W1121 01:59:44.670852860 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Bootstrap: Using eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Kernel version: 6.8.0-147-generic
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-1:20073:20073 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-1
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO Kernel version: 6.8.0-147-generic
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO Kernel version: 6.8.0-147-generic
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO Kernel version: 6.8.0-147-generic
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-2:18742:18742 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-2:18745:18745 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-1:20076:20076 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO Kernel version: 6.8.0-147-generic
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-1:20075:20075 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO Kernel version: 6.8.0-147-generic
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO Kernel version: 6.8.0-147-generic
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-2:18743:18743 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-2:18744:18744 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO Bootstrap: Using eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-1
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO Bootstrap: Using eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO Bootstrap: Using eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-2
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-2
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO ROCr version 1.18
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO Dmabuf feature disabled without NCCL_DMABUF_ENABLE=1
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO Kernel version: 6.8.0-147-generic
+
+[2026-11-21 01:59:44] rs-hpc-mn-mi325x8-1:20074:20074 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/init.cc:218 NCCL WARN Missing "iommu=pt" from kernel command line which can lead to system instablity or hang!
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO Bootstrap: Using eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-1
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO Bootstrap: Using eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO Bootstrap: Using eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-2
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-2
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO Hipruntime version: 70253211, firmware version: 32962
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO Bootstrap: Using eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+HIP version  : 7.2.53211-e1a6bc5663
+ROCm version : 7.2.1.0-81-e1a6bc5663
+Hostname     : rs-hpc-mn-mi325x8-1
+Librccl path : /opt/torch-2.14.1/lib/python3.12/site-packages/torch/lib/librccl.so
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO Comm config Blocking set to 1
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO Comm config Comm name set to default_pg:0
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Using network IB
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18743:18774 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 5989368652867907556; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 7251594041554740831; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 8412687333974534030; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 14374483462267779371; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Using network IB
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20073:20104 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 4690389271109344111; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 7234822284213234859; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 8037393821984401401; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 10735875962017260209; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO ncclCommInitRankConfig_impl comm 0x3984ab40 rank 5 nranks 8 cudaDev 1 nvmlDev 1 busId 8b000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO ncclCommInitRankConfig_impl comm 0x34a8a4d0 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 83000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Using network IB
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18745:18773 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 5989368652867907556; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 7251594041554740831; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 8412687333974534030; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 14374483462267779371; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO ncclCommInitRankConfig_impl comm 0x429153d0 rank 7 nranks 8 cudaDev 3 nvmlDev 3 busId 9b000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Using network IB
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-1:20076:20105 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 4690389271109344111; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 7234822284213234859; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 8037393821984401401; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 10735875962017260209; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO ncclCommInitRankConfig_impl comm 0x509871b0 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 9b000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Using network IB
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:51] rs-hpc-mn-mi325x8-2:18742:18772 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 5989368652867907556; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 7251594041554740831; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 8412687333974534030; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 14374483462267779371; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO ncclCommInitRankConfig_impl comm 0x1ab0b060 rank 4 nranks 8 cudaDev 0 nvmlDev 0 busId 83000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.5<0>
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Using network IB
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20106 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 4690389271109344111; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 7234822284213234859; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 8037393821984401401; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 10735875962017260209; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Using network IB
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18775 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 5989368652867907556; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 7251594041554740831; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 8412687333974534030; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 14374483462267779371; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO ncclCommInitRankConfig_impl comm 0x43ce1d80 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 93000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO ncclCommInitRankConfig_impl comm 0x53569090 rank 6 nranks 8 cudaDev 2 nvmlDev 2 busId 93000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so. 
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO NCCL_IB_HCA set to mlx5_4,mlx5_5,mlx5_6,mlx5_7
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO NET/IB : Using [0]mlx5_4:1/RoCE [1]mlx5_5:1/RoCE [2]mlx5_6:1/RoCE [3]mlx5_7:1/RoCE [RO]; OOB eth1:10.120.0.3<0>
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Initialized NET plugin IB
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Found ib_register_peer_memory_client in /proc/kallsyms
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Assigned NET plugin IB to comm
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Using network IB
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 7
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 8
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 6
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:709 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20107 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/misc/alt_rsmi.cc:668 NCCL WARN Could not read node # 9
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO [node_id = 3; gpu_id = 27976; unique_id = 4690389271109344111; location_id = 35584; bdf = 35584; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO [node_id = 5; gpu_id = 41285; unique_id = 7234822284213234859; location_id = 39680; bdf = 39680; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO [node_id = 4; gpu_id = 26434; unique_id = 8037393821984401401; location_id = 37632; bdf = 37632; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO [node_id = 2; gpu_id = 43855; unique_id = 10735875962017260209; location_id = 33536; bdf = 33536; domain = 0; partition = 0], 
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO ncclCommInitRankConfig_impl comm 0x4c864b80 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 8b000 commId 0xea5674173c1487cf - Init START
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO RAS client listening socket at ::1<28028>
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Bootstrap timings total 0.001065 (create 0.000046, send 0.000163, recv 0.000096, ring 0.000429, delay 0.000001)
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Bootstrap timings total 0.392785 (create 0.000049, send 0.000159, recv 0.072985, ring 0.212925, delay 0.000001)
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Bootstrap timings total 0.213984 (create 0.000046, send 0.000127, recv 0.000052, ring 0.000380, delay 0.000001)
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Bootstrap timings total 0.320398 (create 0.000037, send 0.000470, recv 0.000974, ring 0.318293, delay 0.000001)
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Bootstrap timings total 0.527550 (create 0.000040, send 0.001068, recv 0.002252, ring 0.176965, delay 0.000001)
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Bootstrap timings total 0.712689 (create 0.000043, send 0.001218, recv 0.534036, ring 0.176965, delay 0.000001)
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Bootstrap timings total 0.178590 (create 0.000037, send 0.000503, recv 0.000767, ring 0.176958, delay 0.000001)
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Bootstrap timings total 0.682840 (create 0.000053, send 0.000169, recv 0.681682, ring 0.000590, delay 0.000001)
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO initialized internal alternative rsmi functionality
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Setting affinity for GPU 1 to 0-31
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Setting affinity for GPU 0 to 0-31
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Setting affinity for GPU 2 to 0-31
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Setting affinity for GPU 3 to 0-31
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Setting affinity for GPU 1 to 0-31
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Setting affinity for GPU 3 to 0-31
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Setting affinity for GPU 2 to 0-31
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO RCCL PXN set as disabled
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Setting affinity for GPU 0 to 0-31
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO GFX9 cheap fence is ON
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO comm 0x509871b0 rank 3 nRanks 8 nNodes 2 localRanks 4 localRank 3 MNNVL 0
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO comm 0x4c864b80 rank 1 nRanks 8 nNodes 2 localRanks 4 localRank 1 MNNVL 0
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO comm 0x53569090 rank 6 nRanks 8 nNodes 2 localRanks 4 localRank 2 MNNVL 0
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO comm 0x429153d0 rank 7 nRanks 8 nNodes 2 localRanks 4 localRank 3 MNNVL 0
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Trees [0] -1/-1/-1->3->2 [1] -1/-1/-1->3->2 comm 0x509871b0 nRanks 08 busId 9b000
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO comm 0x43ce1d80 rank 2 nRanks 8 nNodes 2 localRanks 4 localRank 2 MNNVL 0
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Trees [0] 2/-1/-1->1->0 [1] 2/-1/-1->1->0 comm 0x4c864b80 nRanks 08 busId 8b000
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Trees [0] 7/-1/-1->6->5 [1] 7/-1/-1->6->5 comm 0x53569090 nRanks 08 busId 93000
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Trees [0] -1/-1/-1->7->6 [1] -1/-1/-1->7->6 comm 0x429153d0 nRanks 08 busId 9b000
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO comm 0x3984ab40 rank 5 nRanks 8 nNodes 2 localRanks 4 localRank 1 MNNVL 0
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Trees [0] 3/-1/-1->2->1 [1] 3/-1/-1->2->1 comm 0x43ce1d80 nRanks 08 busId 93000
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO comm 0x1ab0b060 rank 4 nRanks 8 nNodes 2 localRanks 4 localRank 0 MNNVL 0
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Trees [0] 6/-1/-1->5->4 [1] 6/-1/-1->5->4 comm 0x3984ab40 nRanks 08 busId 8b000
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Trees [0] 5/-1/-1->4->0 [1] 5/0/-1->4->-1 comm 0x1ab0b060 nRanks 08 busId 83000
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO comm 0x34a8a4d0 rank 0 nRanks 8 nNodes 2 localRanks 4 localRank 0 MNNVL 0
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 00/02 : 0 1 2 3 4 5 6 7
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 01/02 : 0 1 2 3 4 5 6 7
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Trees [0] 1/4/-1->0->-1 [1] 1/-1/-1->0->4 comm 0x34a8a4d0 nRanks 08 busId 83000
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO RCCL P2P net chunk size default set to: 131072
+rs-hpc-mn-mi325x8-2:18742:18798 [0] NCCL INFO [Proxy Service] Device 0 CPU core 0
+rs-hpc-mn-mi325x8-2:18745:18801 [3] NCCL INFO [Proxy Service UDS] Device 3 CPU core 16
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO P2P Chunksize set to 131072
+rs-hpc-mn-mi325x8-2:18743:18797 [1] NCCL INFO [Proxy Service] Device 1 CPU core 10
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-2:18744:18799 [2] NCCL INFO [Proxy Service] Device 2 CPU core 15
+rs-hpc-mn-mi325x8-2:18743:18800 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 16
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO PROFILER/Plugin: Could not find: librccl-profiler.so. 
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0
+rs-hpc-mn-mi325x8-2:18745:18796 [3] NCCL INFO [Proxy Service] Device 3 CPU core 10
+rs-hpc-mn-mi325x8-1:20075:20129 [2] NCCL INFO [Proxy Service] Device 2 CPU core 19
+rs-hpc-mn-mi325x8-2:18744:18803 [2] NCCL INFO [Proxy Service UDS] Device 2 CPU core 17
+rs-hpc-mn-mi325x8-1:20076:20130 [3] NCCL INFO [Proxy Service] Device 3 CPU core 20
+rs-hpc-mn-mi325x8-2:18742:18802 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 17
+rs-hpc-mn-mi325x8-1:20076:20134 [3] NCCL INFO [Proxy Service UDS] Device 3 CPU core 23
+rs-hpc-mn-mi325x8-1:20075:20133 [2] NCCL INFO [Proxy Service UDS] Device 2 CPU core 22
+rs-hpc-mn-mi325x8-1:20074:20136 [1] NCCL INFO [Proxy Service UDS] Device 1 CPU core 24
+rs-hpc-mn-mi325x8-1:20073:20131 [0] NCCL INFO [Proxy Service] Device 0 CPU core 20
+rs-hpc-mn-mi325x8-1:20074:20132 [1] NCCL INFO [Proxy Service] Device 1 CPU core 14
+rs-hpc-mn-mi325x8-1:20073:20135 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 23
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Channel 00/0 : 2[93000] -> 3[9b000] via P2P/IPC comm 0x43ce1d80 nRanks 08
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Channel 00/0 : 5[8b000] -> 6[93000] via P2P/IPC comm 0x3984ab40 nRanks 08
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Channel 00/0 : 6[93000] -> 7[9b000] via P2P/IPC comm 0x53569090 nRanks 08
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Channel 00/0 : 1[8b000] -> 2[93000] via P2P/IPC comm 0x4c864b80 nRanks 08
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Channel 01/0 : 2[93000] -> 3[9b000] via P2P/IPC comm 0x43ce1d80 nRanks 08
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Channel 01/0 : 6[93000] -> 7[9b000] via P2P/IPC comm 0x53569090 nRanks 08
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Channel 01/0 : 5[8b000] -> 6[93000] via P2P/IPC comm 0x3984ab40 nRanks 08
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Channel 01/0 : 1[8b000] -> 2[93000] via P2P/IPC comm 0x4c864b80 nRanks 08
+rs-hpc-mn-mi325x8-2:18742:18809 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 22
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 00/0 : 3[3] -> 4[0] [receive] via NET/IB/0 comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 01/0 : 3[3] -> 4[0] [receive] via NET/IB/0 comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 00/0 : 4[83000] -> 5[8b000] via P2P/IPC comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20141 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 28
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 00/0 : 7[3] -> 0[0] [receive] via NET/IB/0 comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 01/0 : 7[3] -> 0[0] [receive] via NET/IB/0 comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 00/0 : 0[83000] -> 1[8b000] via P2P/IPC comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 01/0 : 0[83000] -> 1[8b000] via P2P/IPC comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 01/0 : 4[83000] -> 5[8b000] via P2P/IPC comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Channel 00/0 : 3[3] -> 4[0] [send] via NET/IB/0 comm 0x509871b0 nRanks 08
+rs-hpc-mn-mi325x8-1:20076:20143 [3] NCCL INFO [Proxy Progress] Device 3 CPU core 30
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Channel 01/0 : 3[3] -> 4[0] [send] via NET/IB/0 comm 0x509871b0 nRanks 08
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Channel 00/0 : 7[3] -> 0[0] [send] via NET/IB/0 comm 0x429153d0 nRanks 08
+rs-hpc-mn-mi325x8-2:18745:18811 [3] NCCL INFO [Proxy Progress] Device 3 CPU core 24
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Channel 01/0 : 7[3] -> 0[0] [send] via NET/IB/0 comm 0x429153d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20076:20130 [3] NCCL INFO NCCL_IB_GID_INDEX set by environment to 3.
+rs-hpc-mn-mi325x8-2:18745:18796 [3] NCCL INFO NCCL_IB_GID_INDEX set by environment to 3.
+rs-hpc-mn-mi325x8-2:18742:18798 [0] NCCL INFO NCCL_IB_GID_INDEX set by environment to 3.
+rs-hpc-mn-mi325x8-1:20073:20131 [0] NCCL INFO NCCL_IB_GID_INDEX set by environment to 3.
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 00/0 : 0[0] -> 4[0] [receive] via NET/IB/0 comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Channel 00/0 : 3[9b000] -> 2[93000] via P2P/IPC comm 0x509871b0 nRanks 08
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 01/0 : 0[0] -> 4[0] [receive] via NET/IB/0 comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 00/0 : 4[0] -> 0[0] [send] via NET/IB/0 comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Channel 01/0 : 4[0] -> 0[0] [send] via NET/IB/0 comm 0x1ab0b060 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 00/0 : 4[0] -> 0[0] [receive] via NET/IB/0 comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Channel 00/0 : 7[9b000] -> 6[93000] via P2P/IPC comm 0x429153d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 01/0 : 4[0] -> 0[0] [receive] via NET/IB/0 comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 00/0 : 0[0] -> 4[0] [send] via NET/IB/0 comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Channel 01/0 : 0[0] -> 4[0] [send] via NET/IB/0 comm 0x34a8a4d0 nRanks 08
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Channel 01/0 : 3[9b000] -> 2[93000] via P2P/IPC comm 0x509871b0 nRanks 08
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Channel 01/0 : 7[9b000] -> 6[93000] via P2P/IPC comm 0x429153d0 nRanks 08
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Channel 00/0 : 6[93000] -> 5[8b000] via P2P/IPC comm 0x53569090 nRanks 08
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Channel 00/0 : 5[8b000] -> 4[83000] via P2P/IPC comm 0x3984ab40 nRanks 08
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Channel 00/0 : 2[93000] -> 1[8b000] via P2P/IPC comm 0x43ce1d80 nRanks 08
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Channel 00/0 : 1[8b000] -> 0[83000] via P2P/IPC comm 0x4c864b80 nRanks 08
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Channel 01/0 : 5[8b000] -> 4[83000] via P2P/IPC comm 0x3984ab40 nRanks 08
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Channel 01/0 : 6[93000] -> 5[8b000] via P2P/IPC comm 0x53569090 nRanks 08
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Channel 01/0 : 2[93000] -> 1[8b000] via P2P/IPC comm 0x43ce1d80 nRanks 08
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Channel 01/0 : 1[8b000] -> 0[83000] via P2P/IPC comm 0x4c864b80 nRanks 08
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO comm:0x429153d0, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO comm:0x509871b0, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-2:18744:18812 [2] NCCL INFO [Proxy Progress] Device 2 CPU core 25
+rs-hpc-mn-mi325x8-1:20075:20144 [2] NCCL INFO [Proxy Progress] Device 2 CPU core 31
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO comm:0x53569090, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO comm:0x43ce1d80, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Connected all trees
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO comm:0x1ab0b060, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO comm:0x34a8a4d0, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO CC Off, workFifoBytes 4194304
+rs-hpc-mn-mi325x8-2:18743:18813 [1] NCCL INFO [Proxy Progress] Device 1 CPU core 21
+rs-hpc-mn-mi325x8-1:20074:20145 [1] NCCL INFO [Proxy Progress] Device 1 CPU core 0
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO comm:0x3984ab40, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO RCCL Tuning index:0
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 256 | 256
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO comm:0x4c864b80, nRanks:8, nNodes:2, coll channels:2 collnet channels:2, nvls channels:0, p2p channels:2, p2p channels per peer:1
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO ncclCommInitRankConfig_impl comm 0x3984ab40 rank 5 nranks 8 cudaDev 1 nvmlDev 1 busId 8b000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO ncclCommInitRankConfig_impl comm 0x1ab0b060 rank 4 nranks 8 cudaDev 0 nvmlDev 0 busId 83000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO ncclCommInitRankConfig_impl comm 0x53569090 rank 6 nranks 8 cudaDev 2 nvmlDev 2 busId 93000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-2:18743:18774 [1] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 5 nranks 8 total 8.26 (kernels 7.05, alloc 0.18, bootstrap 0.71, allgathers 0.00, topo 0.20, graphs 0.00, connections 0.10, rest 0.00)
+rs-hpc-mn-mi325x8-2:18742:18772 [0] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 4 nranks 8 total 8.26 (kernels 7.49, alloc 0.14, bootstrap 0.32, allgathers 0.00, topo 0.20, graphs 0.00, connections 0.09, rest 0.01)
+rs-hpc-mn-mi325x8-2:18744:18775 [2] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 6 nranks 8 total 8.26 (kernels 7.63, alloc 0.15, bootstrap 0.18, allgathers 0.00, topo 0.20, graphs 0.00, connections 0.08, rest 0.03)
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO ncclCommInitRankConfig_impl comm 0x429153d0 rank 7 nranks 8 cudaDev 3 nvmlDev 3 busId 9b000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-2:18745:18773 [3] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 7 nranks 8 total 8.26 (kernels 7.28, alloc 0.15, bootstrap 0.53, allgathers 0.00, topo 0.20, graphs 0.00, connections 0.07, rest 0.03)
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18743:18743 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18744:18744 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18742:18742 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-2:18745:18745 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO ncclCommInitRankConfig_impl comm 0x4c864b80 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 8b000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-1:20074:20107 [1] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 1 nranks 8 total 8.26 (kernels 7.80, alloc 0.14, bootstrap 0.00, allgathers 0.01, topo 0.19, graphs 0.00, connections 0.10, rest 0.00)
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO ncclCommInitRankConfig_impl comm 0x509871b0 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 9b000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-1:20076:20105 [3] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 3 nranks 8 total 8.27 (kernels 7.42, alloc 0.15, bootstrap 0.39, allgathers 0.00, topo 0.20, graphs 0.00, connections 0.07, rest 0.03)
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO RCCL Unroll Factor (pre-set): 2
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO ncclCommInitRankConfig_impl comm 0x34a8a4d0 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 83000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-1:20073:20104 [0] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 0 nranks 8 total 8.27 (kernels 7.09, alloc 0.20, bootstrap 0.68, allgathers 0.01, topo 0.20, graphs 0.00, connections 0.09, rest 0.01)
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO ncclCommInitRankConfig_impl comm 0x43ce1d80 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 93000 commId 0xea5674173c1487cf - Init COMPLETE
+rs-hpc-mn-mi325x8-1:20075:20106 [2] NCCL INFO Init timings - ncclCommInitRankConfig_impl: rank 2 nranks 8 total 8.26 (kernels 7.60, alloc 0.14, bootstrap 0.21, allgathers 0.01, topo 0.20, graphs 0.00, connections 0.08, rest 0.03)
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20076:20076 [3] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO minNChannels:-2
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20074:20074 [1] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20075:20075 [2] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+
+[2026-11-21 01:59:52] rs-hpc-mn-mi325x8-1:20073:20073 [0] /longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/out/almalinux-8.10/8.10/build/rccl/hipify/src/rccl_wrap.cc:114 NCCL WARN LL cutoff points not detected for a supported arch gfx942
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO pre-adjustment threadThreshold:8 nBytes:4 nc:2
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO post-adjustment based on threadThreshold:8 nBytes:4 nc:1
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO pre-adjustment threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO minNChannels:-2
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO post-adjustment based on threadThreshold:64 nBytes:17179869184 nc:2
+torch nccl AllReduce 16GiB x 8 ranks: 0.000 s | algbw 67740.22 GB/s | busbw 118545.39 GB/s | checksum OK
+rs-hpc-mn-mi325x8-2:18742:18742 [0] NCCL INFO Memory used = 55116016
+rs-hpc-mn-mi325x8-2:18744:18744 [2] NCCL INFO Memory used = 48824496
+rs-hpc-mn-mi325x8-2:18745:18745 [3] NCCL INFO Memory used = 42533040
+rs-hpc-mn-mi325x8-2:18743:18743 [1] NCCL INFO Memory used = 48824496
+rs-hpc-mn-mi325x8-1:20076:20076 [3] NCCL INFO Memory used = 42533040
+rs-hpc-mn-mi325x8-1:20074:20074 [1] NCCL INFO Memory used = 48824496
+rs-hpc-mn-mi325x8-1:20073:20073 [0] NCCL INFO Memory used = 55116016
+rs-hpc-mn-mi325x8-1:20075:20075 [2] NCCL INFO Memory used = 48824496
+rs-hpc-mn-mi325x8-1:20073:20161 [0] NCCL INFO comm 0x34a8a4d0 rank 0 nranks 8 cudaDev 0 busId 83000 - Destroy COMPLETE
+rs-hpc-mn-mi325x8-1:20076:20159 [3] NCCL INFO comm 0x509871b0 rank 3 nranks 8 cudaDev 3 busId 9b000 - Destroy COMPLETE
+rs-hpc-mn-mi325x8-2:18745:18828 [3] NCCL INFO comm 0x429153d0 rank 7 nranks 8 cudaDev 3 busId 9b000 - Destroy COMPLETE
+rs-hpc-mn-mi325x8-2:18742:18826 [0] NCCL INFO comm 0x1ab0b060 rank 4 nranks 8 cudaDev 0 busId 83000 - Destroy COMPLETE
+rs-hpc-mn-mi325x8-1:20074:20160 [1] NCCL INFO comm 0x4c864b80 rank 1 nranks 8 cudaDev 1 busId 8b000 - Destroy COMPLETE
+rs-hpc-mn-mi325x8-1:20075:20162 [2] NCCL INFO comm 0x43ce1d80 rank 2 nranks 8 cudaDev 2 busId 93000 - Destroy COMPLETE
+rs-hpc-mn-mi325x8-2:18743:18829 [1] NCCL INFO comm 0x3984ab40 rank 5 nranks 8 cudaDev 1 busId 8b000 - Destroy COMPLETE
+rs-hpc-mn-mi325x8-2:18744:18827 [2] NCCL INFO comm 0x53569090 rank 6 nranks 8 cudaDev 2 busId 93000 - Destroy COMPLETE
