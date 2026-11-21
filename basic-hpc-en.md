@@ -1081,4 +1081,508 @@ Note `threads 1`: each task gets 1 CPU by default, and affinity/cgroups make tor
 
 [↑ Back to TOC](#top)
 
-<!-- CONTINUE-7 -->
+## 7. Slurm experiments <a id="s7"></a>
+
+Chapter 6 only builds the cluster; this chapter is the usage side, ordered **simple to elaborate**: 7.1 bare srun (no MPI) → 7.2 `srun --mpi=pmix` (MPI programs, fulfilling chapter 5's A/B hook) → 7.3 mpirun inside Slurm (the legacy-compatible form) → 7.4 mpirun vs srun (a full accounting of both launchers).
+
+First, the **three dimensions of resource requests** used throughout this chapter:
+
+| Option | Governs | Default if omitted |
+|---|---|---|
+| `-N` / `--nodes` | **resources**: how many nodes the job occupies | as needed |
+| `--ntasks` | **processes**: how many tasks to start | 1 |
+| `--cpus-per-task` | how many CPUs per task | 1 (why torch saw 1 thread in 6.5) |
+
+Common combinations used in this document: `-N1 --ntasks=1` = pick one machine, run one command (docker / torch verification); `-N2 --ntasks=2`, `-N3 --ntasks=3` = one process per node (cross-node); `-N1 --ntasks=4` = multiple processes on one node. More tasks than nodes spreads them across nodes automatically (`-N1 --ntasks=4` is 4 processes on 1 machine); `--ntasks-per-node=N` is the alternative spelling (a fixed N per node).
+
+### 7.1 Bare srun: parallelism without MPI
+
+`--mpi=pmix` exists only for the MPI library's wiring. **Programs that need no MPI communication get a complete solution from bare srun** — process placement, identity injection, I/O forwarding and lifecycle are all its native business:
+
+```
+$ srun -N2 --ntasks=2 bash -c 'echo "procid=$SLURM_PROCID nodeid=$SLURM_NODEID node=$SLURMD_NODENAME nnodes=$SLURM_NNODES"' | sort
+procid=0 nodeid=0 node=rs-nyc2-hpc-1 nnodes=2
+procid=1 nodeid=1 node=rs-nyc2-hpc-2 nnodes=2
+```
+
+Identity is injected just the same — but with **zero PMIx involvement**: no server, no `PMIX_*` variables, and the program calls no PMIx API; identity travels Slurm's own channel — slurmstepd writes `SLURM_*` variables directly at fork. Measured comparison (`env | grep -c`): bare srun has 0 `PMIX_*` + 50 `SLURM_*`; `--mpi=pmix` adds 14 `PMIX_*` (with `SLURM_*` still present — they coexist). The direct-launch error in 7.2 is exactly this: with bare srun, OMPI's PMIx client finds no server to connect to. Use this for "manual wire-up" (`/mnt/rs-nyc2-slurm/hpc/env_wireup.py`, **zero MPI**: `SLURM_PROCID` as rank, `SLURM_JOB_NODELIST` to find the master, raw TCP for communication):
+
+```
+$ srun -N3 --ntasks=3 python3 /mnt/rs-nyc2-slurm/hpc/env_wireup.py
+rank 0 on rs-nyc2-hpc-1: listening
+rank 0 on rs-nyc2-hpc-1: got: hello from rank 1 on rs-nyc2-hpc-2
+rank 0 on rs-nyc2-hpc-1: got: hello from rank 2 on rs-nyc2-hpc-3
+```
+
+This is the germ of torch.distributed's `env://` initialization (`SLURM_PROCID` as rank, first node as master) and the bread and butter of parameter-sweep jobs.
+
+What needs what:
+
+| Program type | What it needs |
+|---|---|
+| Independent processes (parameter sweeps, self-contained tasks) | bare srun |
+| Own TCP/gloo/NCCL communication (torch etc.) | bare srun + SLURM_* variables (above) |
+| Programs calling `MPI_Init` (the MPI library needs wiring) | **must** use `srun --mpi=pmix` (otherwise the direct-launch error, 7.2) |
+| Native PMIx programs | `srun --mpi=pmix` (it provides the server) |
+
+### 7.2 srun --mpi=pmix: chapter 5's A/B fulfilled
+
+Slurm's MPI plugins (`srun --mpi=list`): `none` / `pmi2` / `cray_shasta` / `pmix`, concrete version **pmix_v5** — matching the system libpmix 5.0.1. Use chapter 5's two binaries for the A/B (client unchanged, server switched from orted to the `mpi_pmix` plugin):
+
+**Key-set A/B** (`srun --mpi=pmix pmix_keys`, compare with ORTE's results in 5.4):
+
+- `PMIX_JOB_SIZE`: **Slurm doesn't provide it either** (NOT_FOUND) — neither server does; get the process count from argv or the `SLURM_NTASKS` variable;
+- `PMIX_UNIV_SIZE`: under Slurm it equals the **task count** (`-N1 --ntasks=2` → 2; `-N3 --ntasks=3` → 3); under ORTE it equals the **total slot count** (5.4). One standard key, two server-defined meanings — the "standard" guarantees the key name; the value is up to the server.
+
+**KVS ring race (significant measured finding)**: `srun -N3 --ntasks=3 --mpi=pmix pmix_hello 3` runs the KVS ring with a nondeterministic race — some rank's `PMIx_Get` hangs forever (gdb shows it stuck in `PMIx_Get`'s futex wait), a different rank each run. Cause: Slurm's pmix server Fence **does not aggregate data**; a post-fence Get of remote data goes through on-demand fetch (direct modex) — if the queried process has already exited, nobody answers, **no error, no timeout**. The control version (all ranks `sleep(3)` before the Get, guaranteeing peers are alive) completes the full ring. Lesson: native PMIx programs must ensure the peer is still alive when queried (e.g. barrier first). MPI programs are unaffected — their wire-up happens inside MPI_Init, when everyone is necessarily alive.
+
+**MPI programs all work** (same binaries, no mpirun, no orted, no ssh — wire-up done entirely by the `mpi_pmix` plugin on the slurmd side):
+
+```
+$ srun -N3 --ntasks=3 --mpi=pmix /mnt/rs-nyc2-slurm/hpc/mpi/hello | sort
+Hello from rank 0/3 on rs-nyc2-hpc-1
+Hello from rank 1/3 on rs-nyc2-hpc-2
+Hello from rank 2/3 on rs-nyc2-hpc-3
+
+$ srun -N2 --ntasks=2 --mpi=pmix /mnt/rs-nyc2-slurm/hpc/mpi/pingpong
+ping-pong 1GiB x 2 (2 ranks): 9.940 s | one-way bandwidth 0.22 GB/s | checksum OK
+
+$ srun -N2 --ntasks=2 --mpi=pmix python3 /mnt/rs-nyc2-slurm/hpc/mpi/pingpong.py
+ping-pong 1GiB x 2 (2 ranks): 9.139 s | one-way bandwidth 0.23 GB/s | checksum OK
+```
+
+Bandwidth matches the mpirun/ORTE route (0.22–0.24 GB/s) — swapping launchers does not touch the data plane.
+
+Control: **running an OMPI program without `--mpi` fails**:
+
+```
+[rs-nyc2-hpc-1:16359] OPAL ERROR: Unreachable in file ext3x_client.c at line 111
+The application appears to have been direct launched using "srun",
+but OMPI was not built with SLURM's PMI support and therefore cannot execute...
+```
+
+OMPI programs under srun must carry `--mpi=pmix` (the "PMI support" in the message is old wording; what actually runs is PMIx).
+
+**Where the server actually runs (measured)**: `mpi_pmix_v5.so` is a plugin (shared library), not a service — it is dlopen'd into a **host process**, and the host is **slurmstepd** (introduced in 6.4: the agent slurmd forks per job step, living and dying with the step). To verify: run a PMIx job, take `PMIX_SERVER_URI4` from its environment, and find who listens on that port on its node —
+
+```
+$ ss -tlnp | grep 50131
+LISTEN  127.0.0.1:50131  users:(("slurmstepd",pid=18253,fd=14))
+$ ps -o cmd -p 18253        → slurmstepd: [30.0]           # job 30, step 0
+$ grep mpi_pmix /proc/18253/maps
+/usr/lib/x86_64-linux-gnu/slurm-wlm/mpi_pmix_v5.so          # the plugin, dlopen'd into slurmstepd
+```
+
+Note that the **18253 in `PMIX_SERVER_URI4=pmix-server.18253;...` is that slurmstepd's PID** — the server's name encodes its host. This is **structurally identical** to orted in 3.9: both are "per-job dynamic daemons hosting the PMIx server"; the only difference is how they are pulled up — orted is ssh-spread by the launcher, slurmstepd is forked by the resident local slurmd, **no ssh involved at all**.
+
+### 7.3 Running mpirun inside Slurm
+
+A common pattern: the job script says `mpirun` instead of `srun` (old habit, or OMPI-specific options). Measured here: **it works, with one layer more machinery than expected** — OMPI is built `--with-slurm` (5.2), and inside a Slurm allocation two things happen:
+
+**1. Allocation awareness**: mpirun reads Slurm's allocation (`SLURM_NODELIST` etc.) — no hostfile needed. This uses `salloc` — one of the three submission modes: **request resources, then run a command inside that allocation** (compare `srun` creating a step directly and `sbatch` queuing a script; bare `salloc` gives an interactive shell). Note: the command runs **on the submitting node** — mpirun runs on the head (hpc-0), **not** on the allocation's first node; the allocation is released when the command exits:
+
+```
+$ salloc -N2 mpirun --allow-run-as-root -np 2 --map-by node /mnt/rs-nyc2-slurm/hpc/mpi/hello
+Hello from rank 0/2 on rs-nyc2-hpc-1
+Hello from rank 1/2 on rs-nyc2-hpc-2
+```
+
+That job also produced an orted step (`sacct -j 24`: `24.0` named **orted, spanning 2 nodes**) — mpirun sits on the head, so both hpc-1 and hpc-2 are remote to it, and both orteds must be spread.
+
+**2. Processes are not spread via ssh but via srun** (the `plm:slurm` component; available: rsh / isolated / slurm — chosen in both scenarios). The sbatch script executes on **the allocation's first node** (hpc-1 here — the first output line is the evidence), and mpirun runs there: it forks the local rank itself (as HNP) and only hpc-2's orted needs "spreading", which is done **by srun inside the job** (`27.0` spans 1 node; compare the salloc case's `24.0` spanning 2). The sbatch case is the airtight proof of "no ssh": hpc-1→hpc-2 ssh simply does not work (3.2), yet the job succeeds:
+
+```bash
+#!/bin/bash
+#SBATCH -N2 --ntasks-per-node=1
+#SBATCH -J mpirun-test
+#SBATCH -o /mnt/rs-nyc2-slurm/hpc/slurm-%j.out     # ⚠️ output must point to NFS, see below
+echo "batch script runs on: $(hostname)"
+mpirun --allow-run-as-root -np 2 --map-by node /mnt/rs-nyc2-slurm/hpc/mpi/hello
+```
+
+```
+$ sbatch /mnt/rs-nyc2-slurm/hpc/mpirun_in_slurm.sbatch && (wait for the job)
+$ cat /mnt/rs-nyc2-slurm/hpc/slurm-27.out
+batch script runs on: rs-nyc2-hpc-1
+Hello from rank 0/2 on rs-nyc2-hpc-1
+Hello from rank 1/2 on rs-nyc2-hpc-2
+
+$ sacct -j 27 -n -o JobID%10,JobName%10,State%11,NNodes
+        27  mpirun-te+   COMPLETED        2
+  27.batch       batch   COMPLETED        1
+      27.0       orted   COMPLETED        1     ← a job step literally named orted: the remote
+                                                  orted was started by srun, not ssh
+```
+
+⚠️ **Output-path trap (measured)**: sbatch's `-o` path is interpreted **on the executing node** — omit it and `slurm-<id>.out` lands in the first compute node's `/root` (local disk), invisible on the head; point output at shared storage (NFS, as above).
+
+How to choose: **`srun --mpi=pmix` is the recommended route** (wire-up entirely on the slurmd side, no nesting, per-task accounting); **mpirun inside Slurm is not recommended — legacy compatibility only** — at the cost of double management layers (control chain `mpirun → orted → (srun-launched) orted`), accounting degraded to a black box (sacct shows only one "orted" step; how many ranks inside and how much they used is invisible to Slurm), scancel propagating down a long chain that may not clean up, and ORTE's replacement by PRRTE in OMPI 5 meaning this route drifts between versions. Note that it needed no ssh here only because Debian's OMPI is built `--with-slurm` (`plm:slurm`); an OMPI without that build needs full-mesh ssh inside Slurm — 3.2's credential problem returns in full. The remaining reasons to use it: legacy scripts and specific OMPI-only tuning.
+
+### 7.4 mpirun vs srun: resource arbitration in practice
+
+The same set of competing conditions (two cross-node ping-pongs submitted at once, a memory-hungry process, launching from a compute node) run against both launchers. Solo baseline: 0.22 GB/s.
+
+**A) Two mpiruns: immediate mutual trampling, no records**
+
+```
+$ (two mpirun -np 2 --map-by node pingpong launched concurrently in the background)
+[job1] ping-pong 1GiB x 2 (2 ranks): 15.059 s | one-way bandwidth 0.14 GB/s
+[job2] ping-pong 1GiB x 2 (2 ranks): 17.437 s | one-way bandwidth 0.12 GB/s
+```
+
+Both jobs land on the same pair of nodes and run immediately; bandwidth drags down to 0.14/0.12 — no queueing, no accounting, no trace.
+
+**B) Two sruns: accounted by CPU/memory — but bandwidth is not accounted**
+
+```
+$ (two srun -N2 --ntasks=2 --mpi=pmix pingpong launched concurrently, default mode)
+[srun1] ... 12.678 s | 0.17 GB/s
+[srun2] ... 13.509 s | 0.16 GB/s
+```
+
+No queueing — each job asks for only 1 CPU per node (AllocTRES `cpu=2,mem=3600M`), two jobs fit on a 4-core node, and Slurm **legitimately** co-schedules them; the bandwidth still gets trampled. **Slurm accounts for CPU and memory, not network bandwidth** — to occupy nodes exclusively use `--exclusive`:
+
+```
+$ (two srun -N2 --exclusive ... launched concurrently)
+squeue: job 20 RUNNING (rs-nyc2-hpc-[1-2]); job 21 PD (Resources)
+[srun1] ... 9.817 s | 0.22 GB/s        # exclusive, full bandwidth
+[srun2] srun: job 21 queued and waiting for resources
+         ... 9.678 s | 0.22 GB/s       # starts only after the first finishes, also full bandwidth
+```
+
+**C) Memory oversubscription: the cgroup kills only the job itself**
+
+```
+$ srun -N1 --mem=500M python3 -c "a = bytearray(2_000_000_000)"
+srun: error: rs-nyc2-hpc-1: task 0: Out Of Memory
+slurmstepd-rs-nyc2-hpc-1: Detected 1 oom_kill event in StepId=22.0
+
+$ sacct -X -o JobID,State,ExitCode,AllocTRES%35 | tail -1
+22  OUT_OF_MEMORY  0:125  billing=1,cpu=1,mem=500M,node=1
+```
+
+Exceeding the request is killed cleanly by the cgroup (clear diagnostics + an accounting record). The mpirun-side control is 3.6's OOM killer — indiscriminate, takes whoever it finds.
+
+**D) Launch site**: mpirun from hpc-1 → `Host key verification failed` (3.2's one-way ssh boundary); srun from hpc-1 → works (it finds the controller on 6817, no ssh involved).
+
+| | mpirun | srun |
+|---|---|---|
+| Two jobs at once | trample on the same nodes immediately (0.14/0.12) | arbitrated by CPU/memory: co-scheduled if they fit (0.17/0.16), `--exclusive` queues them serially (0.22 each) |
+| Memory overrun | indiscriminate OOM-killer kill (3.6) | cgroup kills only that job; sacct records `OUT_OF_MEMORY` |
+| Launch site | hpc-0 only | any node with the client |
+| Accounting | none | sacct keeps billing / cpu / mem / state |
+
+Bandwidth is identical across all three routes (0.22 GB/s) — the data plane does not care about the launcher (direct verification of 3.10's two-layer split).
+
+### 7.5 Four approaches compared and recommended
+
+| Approach | Control chain | Use case | Resource management & accounting | Recommendation |
+|---|---|---|---|---|
+| `mpirun` (chapter 3) | mpirun → (ssh-spread) orted → rank | environments without an RM; the baseline for understanding mechanisms | **none**: jobs trample each other (7.4A), indiscriminate OOM kills (3.6), zero accounting | not for daily cluster use |
+| bare `srun` (7.1) | srun → slurmstepd → task | independent-process parameter sweeps; programs with their own TCP/gloo communication (torch `env://`, 7.1) | fully managed by Slurm; identity via `SLURM_*` variables | **first choice for non-MPI programs** |
+| `srun --mpi=pmix` (7.2) | srun → slurmstepd (embedded PMIx server) → MPI rank | MPI programs (mpi4py included), native PMIx programs | fully managed + per-task accounting | **the recommended route for MPI programs** |
+| mpirun inside Slurm (7.3) | salloc/sbatch → mpirun → orted → (srun-launched) rank | legacy scripts, OMPI-specific tuning | accounting degraded to a black box (a single "orted" step) | **not recommended** — legacy compatibility only |
+
+Two addenda:
+
+- **Submission mode is orthogonal to the table**: `srun` / `salloc` / `sbatch` (7.3) are the three entry points, while the "approach" column is "how processes reach the nodes" — e.g. an sbatch script containing `srun --mpi=pmix ...` combines the fourth-row approach with the third submission mode, and is the recommended shape for sbatch jobs;
+- the **data plane is identical across all four approaches** (0.22 GB/s, 7.4) — the choice is purely about the control plane: who arbitrates resources, who keeps the books, where the credentials live, how long the debugging chain is.
+
+---
+
+[↑ Back to TOC](#top)
+
+## 8. PyTorch distributed <a id="s8"></a>
+
+This chapter makes real the "programs with their own TCP/gloo communication (torch) → **bare srun + SLURM_* variables**" row from 7.5. The main experiment: **a 3-node, 1 GiB AllReduce (gloo backend)**; around it, the launch methods — the same code running under **three forms** (direct srun / torchrun / ssh + torchrun), threaded by one **environment contract**: whoever starts me puts `RANK` / `WORLD_SIZE` / `MASTER_ADDR` into my environment, and `init_process_group`'s default `env://` is where the contract is read. No MPI, no PMIx anywhere (row 2 of 7.5).
+
+### 8.1 Three-node AllReduce (gloo, direct srun)
+
+`/mnt/rs-nyc2-slurm/hpc/torch_allreduce.py` — structurally identical to 3.6's MPI AllReduce: 3 ranks each contribute a 1 GiB float32 array (all 1.0), sum them, verify every element equals 3.0, report algbw / busbw:
+
+```python
+#!/usr/bin/env python3
+"""torch distributed AllReduce: 1 process per node on 3 nodes, gloo backend, env:// init (no torchrun).
+
+Identity and master all come from SLURM_* variables (the manual wire-up pattern of 7.1):
+  RANK        ← SLURM_PROCID
+  WORLD_SIZE  ← SLURM_NTASKS
+  MASTER_ADDR ← first node of SLURM_JOB_NODELIST (/etc/hosts already points hostnames at VPC IPs)
+"""
+import os
+import subprocess
+import time
+
+import torch
+import torch.distributed as dist
+
+rank = int(os.environ["SLURM_PROCID"])
+world = int(os.environ["SLURM_NTASKS"])
+first = subprocess.check_output(                      # first node of the allocation = rendezvous point
+    ["scontrol", "show", "hostnames", os.environ["SLURM_JOB_NODELIST"]], text=True).split()[0]
+
+os.environ.setdefault("RANK", str(rank))
+os.environ.setdefault("WORLD_SIZE", str(world))
+os.environ.setdefault("MASTER_ADDR", first)
+os.environ.setdefault("MASTER_PORT", "29500")
+
+dist.init_process_group(backend="gloo", init_method="env://")
+assert dist.get_world_size() == world
+
+n = 1 << 28                                  # 2^28 float32 = 1 GiB
+t = torch.ones(n, dtype=torch.float32)       # each rank contributes 1.0
+
+dist.barrier()                               # align the start line
+t0 = time.perf_counter()
+dist.all_reduce(t)                           # SUM
+dt = time.perf_counter() - t0
+
+ok = bool(torch.all(t == world))             # every element should be 3.0
+if rank == 0:
+    algbw = n * 4 / dt / 1e9
+    busbw = 2 * (world - 1) / world * algbw
+    print(f"torch gloo AllReduce 1GiB x {world} ranks: {dt:.3f} s | algbw {algbw:.2f} GB/s | "
+          f"busbw {busbw:.2f} GB/s | " + ("checksum OK" if ok else "WRONG"))
+dist.destroy_process_group()
+```
+
+`/mnt/rs-nyc2-slurm/hpc/torch_allreduce.sbatch` — **no `--mpi=pmix`** (not an MPI program; gloo does its own communication — row 2 of 7.5):
+
+```bash
+#!/bin/bash
+#SBATCH -J torch-ar
+#SBATCH -N3 --ntasks-per-node=1
+#SBATCH -o /mnt/rs-nyc2-slurm/hpc/slurm-%j.out
+srun python3 /mnt/rs-nyc2-slurm/hpc/torch_allreduce.py
+```
+
+Run from the head (two entry points; process placement is identical — submission mode is orthogonal to launch method, 7.5). Note the execution chain of the sbatch version: **the batch script (including the srun command itself) runs on the allocation's first node**, and srun never visits the other nodes itself — it asks slurmctld to create a step, and the **slurmstepd on each node** forks python3 (one per node, `SLURM_PROCID` 0/1/2); both layers are visible in accounting: `44.batch` on 1 node (the script), `44.0` on 3 nodes (the python3 step):
+
+```bash
+sbatch /mnt/rs-nyc2-slurm/hpc/torch_allreduce.sbatch   # submit; the job id is echoed
+squeue                                                 # watch status (finishes within ~30 s)
+cat /mnt/rs-nyc2-slurm/hpc/slurm-<jobid>.out           # read output (on NFS, readable from the head)
+
+# or skip sbatch and run interactively (output on the terminal):
+srun -N3 --ntasks-per-node=1 python3 /mnt/rs-nyc2-slurm/hpc/torch_allreduce.py
+```
+
+Measured (2026-11-20, two sbatch runs agree; accounting `billing=3,cpu=3,mem=5400M,node=3` — 3 tasks × DefMemPerCPU 1800M):
+
+```
+torch gloo AllReduce 1GiB x 3 ranks: 6.931 s | algbw 0.15 GB/s | busbw 0.21 GB/s | checksum OK
+torch gloo AllReduce 1GiB x 3 ranks: 6.761 s | algbw 0.16 GB/s | busbw 0.21 GB/s | checksum OK
+```
+
+Key points:
+
+- **Same pattern as 7.1's env_wireup, different implementation**: the rendezvous goes from a hand-written socket listener to `init_process_group(env://)`'s MASTER_ADDR meeting (inside torch it is likewise a TCP store), and the communication goes from raw TCP to gloo's collective algorithms — **the idea of the bootstrap mechanism is unchanged**: identity comes from the launcher's environment, and peer addresses are exchanged after the rendezvous;
+- **It works without setting `GLOO_SOCKET_IFNAME`**: gloo resolves MASTER_ADDR (a hostname) to the eth1 private IP — because 3.2 points hostnames at the VPC addresses. Only if hostnames resolved to loopback or a public interface would `GLOO_SOCKET_IFNAME=eth1` be needed;
+- **Bandwidth is in the same league as the MPI version**: busbw 0.21 GB/s vs 3.6's MPI AllReduce 0.15 GB/s (different rank counts: 3 vs 4, not strictly comparable, but both near the VPC ceiling) — the data plane still does not care "who is communicating" (gloo, like the MPI btl, is direct rank-to-rank; 3.10's two-layer split holds verbatim in the torch world: Slurm/environment variables do the wiring, gloo does the data);
+- **This form needs no torchrun**: srun has already placed processes on every node and injected the SLURM_* identity, so `env://` direct connection is the thinnest path. The more common production form — one torchrun per node — is measured with the same code in 8.2.
+
+### 8.2 The same code under two launch methods
+
+**Thesis**: the Python code can be launcher-agnostic — not bound to Slurm, launchable by torchrun. Do it by writing identity as an **environment contract**: whoever starts me puts `RANK` / `WORLD_SIZE` / `MASTER_ADDR` into the environment (torchrun sets them itself; srun does not, so derive them from `SLURM_*`); `init_process_group`'s default `env://` reads exactly those three — that is the portability layer.
+
+`/mnt/rs-nyc2-slurm/hpc/torch_allreduce_univ.py` — only the head of 8.1's code changes: environment derivation moves into `setup_env()`; the body (tensor, all_reduce, timing, verification) is identical, and the print gains an `[launcher=...]` tag. The diff:
+
+```python
+def setup_env():
+    """The environment contract: use what torchrun already set; otherwise derive from SLURM_*."""
+    if all(k in os.environ for k in ("RANK", "WORLD_SIZE", "MASTER_ADDR")):
+        return "torchrun"                     # torchrun (or manual setup) already provided them
+    assert "SLURM_PROCID" in os.environ, "neither torchrun nor SLURM environment found"
+    first = subprocess.check_output(          # first node of the allocation = rendezvous point
+        ["scontrol", "show", "hostnames", os.environ["SLURM_JOB_NODELIST"]], text=True).split()[0]
+    os.environ["RANK"] = os.environ["SLURM_PROCID"]
+    os.environ["WORLD_SIZE"] = os.environ["SLURM_NTASKS"]
+    os.environ.setdefault("MASTER_ADDR", first)
+    os.environ.setdefault("MASTER_PORT", "29500")
+    return "slurm"
+
+
+launcher = setup_env()
+dist.init_process_group(backend="gloo")       # env:// is the default and reads the three above
+```
+
+**Mode ①** (direct srun, as 8.1):
+
+```bash
+srun -N3 --ntasks-per-node=1 python3 /mnt/rs-nyc2-slurm/hpc/torch_allreduce_univ.py
+[launcher=slurm]  torch gloo AllReduce 1GiB x 3 ranks: 6.854 s | algbw 0.16 GB/s | busbw 0.21 GB/s | checksum OK
+```
+
+**Mode ②** (sbatch + srun + torchrun — srun places only one torchrun per node; local process launch is torchrun's business, c10d rendezvous). `/mnt/rs-nyc2-slurm/hpc/torch_allreduce_torchrun.sbatch`:
+
+```bash
+#!/bin/bash
+#SBATCH -J torch-run
+#SBATCH -N3 --ntasks-per-node=1
+#SBATCH -o /mnt/rs-nyc2-slurm/hpc/slurm-%j.out
+FIRST=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n1)
+srun torchrun --nnodes=$SLURM_NNODES --nproc-per-node=1 \
+     --rdzv-backend=c10d --rdzv-endpoint=$FIRST:29510 \
+     /mnt/rs-nyc2-slurm/hpc/torch_allreduce_univ.py
+```
+
+```
+$ sbatch /mnt/rs-nyc2-slurm/hpc/torch_allreduce_torchrun.sbatch && (wait for the job)
+[launcher=torchrun] torch gloo AllReduce 1GiB x 3 ranks: 6.601 s | algbw 0.16 GB/s | busbw 0.22 GB/s | checksum OK
+```
+
+Both paths work with the same code and the same bandwidth (0.21 / 0.22 GB/s). But the **accounting granularity difference is unmistakable in sacct**:
+
+| Job | Launch | Step record | What Slurm sees |
+|---|---|---|---|
+| 46 | ① direct srun | `46.0` named **python3** | the python3 processes **are** Slurm tasks (accounting, cgroups, signals all reach them) |
+| 49 | ② torchrun | `49.0` named **torchrun** | python3 is torchrun's child — **invisible to Slurm**, a black box |
+
+This is the measured version of 8.4's "every launcher you nest costs a layer of management granularity", structurally identical to 7.3's `27.0 orted` step.
+
+Two addenda:
+
+- ⚠️ **torchrun exists only on the compute nodes**: torch is installed on hpc-1/2/3 (6.5), so `which torchrun` fails on the head — but `srun torchrun ...` works; PATH is resolved **on the executing node**;
+- in mode ②, torchrun uses `--rdzv-backend=c10d --rdzv-endpoint=$FIRST:29510` for **dynamic rendezvous** (first-come-first-served, ranks assigned by arrival order); in mode ① we point MASTER_ADDR at the first node ourselves for **static rendezvous** — both serve the same env contract.
+
+### 8.3 Form ③: ssh + torchrun (no RM) and file:// rendezvous
+
+**Form ③** (row 3 of 8.4's table): bypassing Slurm entirely — hpc-0 uses 3.2's one-way ssh trust to spread torchrun onto compute nodes. Note torchrun lives only on compute nodes (8.2's pitfall), so rdzv points at **hpc-1**, not the launching machine hpc-0:
+
+```bash
+for n in rs-nyc2-hpc-1 rs-nyc2-hpc-2 rs-nyc2-hpc-3; do
+  ssh -n root@$n "cd /mnt/rs-nyc2-slurm/hpc && torchrun --nnodes=3 --nproc-per-node=1 \
+    --rdzv-backend=c10d --rdzv-endpoint=rs-nyc2-hpc-1:29510 torch_allreduce_univ.py" &
+done; wait
+
+[launcher=torchrun] torch gloo AllReduce 1GiB x 3 ranks: 6.493 s | algbw 0.17 GB/s | busbw 0.22 GB/s | checksum OK
+```
+
+Slurm never notices (squeue empty, no new sacct records) — the third path for the same code. The costs and benefits match the mpirun route (chapter 3): no queueing, no accounting, no isolation; process spreading rides on ssh credentials — "nested launchers" replaced by "no RM at all".
+
+**Bonus: `file://` rendezvous** — the one member of torch's init_method family that had not appeared: the rendezvous point is **a file on NFS** (a file lock as the shared KVS), no MASTER_ADDR, no TCP rendezvous. The essential lines of `/mnt/rs-nyc2-slurm/hpc/torch_allreduce_file.py`:
+
+```python
+rank = int(os.environ["SLURM_PROCID"])          # file:// assigns no rank; identity still comes from the launcher
+dist.init_process_group(backend="gloo",
+                        init_method="file:///mnt/rs-nyc2-slurm/hpc/rdzv_file",
+                        rank=rank, world_size=3)
+```
+
+⚠️ Measured pitfall: omit `rank` and it fails with `rank parameter missing` — `file://` only swaps "where the shared KVS lives" from a TCP store to an NFS file; **rank still has to come from the launcher** (the contract does not shrink). Delete the stale file before running (the first connector creates it):
+
+```bash
+rm -f /mnt/rs-nyc2-slurm/hpc/rdzv_file
+srun -N3 --ntasks=3 python3 /mnt/rs-nyc2-slurm/hpc/torch_allreduce_file.py
+
+[file://] torch gloo AllReduce 1GiB x 3 ranks: 6.825 s | algbw 0.16 GB/s | busbw 0.21 GB/s | checksum OK
+```
+
+That completes three members of torch's init_method family: `env://` (8.1/8.2, needs a MASTER_ADDR rendezvous), `file://` (needs a shared filesystem, rank given explicitly), and `tcp://` (the explicit-address variant of env://, same family).
+
+### 8.4 Summary: the launch-method spectrum
+
+Looking only at "who places the processes", there are three forms, all measured in this chapter with the same code:
+
+| Form | Who places processes | Who rendezvouses | Measured (same code) | Slurm accounting granularity |
+|---|---|---|---|---|
+| ① direct srun + `env://` (8.1/8.2) | Slurm, down to **every process** | the program itself (static MASTER_ADDR) | `[launcher=slurm]` 6.85 s / 0.21 GB/s | per process (`46.0 python3`) |
+| ② one torchrun per node (8.2) | Slurm to the **node**; local processes launched by torchrun | torchrun (c10d dynamic rendezvous) | `[launcher=torchrun]` 6.60 s / 0.22 GB/s | black box (`49.0 torchrun`; python is its child) |
+| ③ ssh + torchrun, no RM (8.3) | ssh spreads torchrun | torchrun (c10d) | `[launcher=torchrun]` 6.49 s / 0.22 GB/s | none (squeue empty, no sacct record) |
+
+Three conclusions:
+
+- **The three things (identity, rendezvous, communication) are the same in every form**; what changes is who does them and down to which layer; every launcher you nest costs the outer layer one notch of management granularity — 7.5's rule replayed in the torch world;
+- **The environment contract is the whole portability layer**: whoever starts me puts `RANK` / `WORLD_SIZE` / `MASTER_ADDR` into my environment (torchrun sets them; srun derives them from `SLURM_*`; `file://` only swaps where the shared KVS lives — rank still comes from the launcher, as 8.3's pitfall proves the contract never shrinks);
+- **The data plane is 0.21–0.22 GB/s in all four runs**, on par with the three MPI routes of chapters 3/7 — 3.10's two-layer split survives every launch form tested.
+
+---
+
+[↑ Back to TOC](#top)
+
+## 9. Container form <a id="s9"></a>
+
+In all previous forms, the "program" is distributed via the NFS share and the "environment" is installed on the nodes with apt/pip. Containers package **program + environment as one image** — the distribution model changes, but the rules of launching do not: the same univ script (8.2), in a container, compared against the host.
+
+### 9.1 Image preparation
+
+`/mnt/rs-nyc2-slurm/hpc/docker/Dockerfile` (on NFS; each node builds in place):
+
+```dockerfile
+FROM python:3.12-slim
+RUN pip install --no-cache-dir torch numpy --index-url https://download.pytorch.org/whl/cpu
+```
+
+```bash
+for h in $COMPUTE; do ssh -n root@$h 'docker build -q -t torch-cpu /mnt/rs-nyc2-slurm/hpc/docker/'; done
+```
+
+- Images live on each node's **local disk** (`/var/lib/docker`), not shared — measured 1.42 GB × 3;
+- ⚠️ Measured: the same Dockerfile produced **different digests** on the three nodes (pip's output is not bit-reproducible); real clusters pin distribution through a registry (push once, every node pulls the same digest) — this cluster skips the registry and builds everywhere;
+- Measured note: the first build's Dockerfile was missing numpy (torch warns `Failed to initialize NumPy` at startup; the script doesn't depend on it, so it ran anyway) — the Dockerfile above already includes it, so reproducing from this text shows no warning.
+
+### 9.2 Running the same AllReduce in a container
+
+`/mnt/rs-nyc2-slurm/hpc/torch_docker.sbatch` — the three **container-specific** handling steps are annotated inline:
+
+```bash
+#!/bin/bash
+#SBATCH -J torch-docker
+#SBATCH -N3 --ntasks=3
+#SBATCH -o /mnt/rs-nyc2-slurm/hpc/slurm-%j.out
+# Three container-specific handling steps:
+#   --network host  — the container shares the host network stack (under bridge NAT, the
+#                     MASTER_ADDR rendezvous port is unreachable)
+#   -e SLURM_PROCID  — -e without a value "forwards" that variable from the docker client's
+#                      environment; the client is the srun task, so each container receives
+#                      its own task's PROCID
+#   MASTER_ADDR computed at script level — there is no scontrol inside the container
+#   (the univ script's derivation branch can't run there)
+FIRST=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n1)
+srun docker run --rm --network host \
+  -v /mnt/rs-nyc2-slurm:/mnt/rs-nyc2-slurm \
+  -e SLURM_PROCID -e SLURM_NTASKS -e MASTER_ADDR=$FIRST -e MASTER_PORT=29500 \
+  torch-cpu sh -c 'export RANK=$SLURM_PROCID WORLD_SIZE=$SLURM_NTASKS; \
+                   exec python3 /mnt/rs-nyc2-slurm/hpc/torch_allreduce_univ.py'
+```
+
+Measured (2026-11-20, submitted via sbatch):
+
+```
+[launcher=torchrun] torch gloo AllReduce 1GiB x 3 ranks: 6.790 s | algbw 0.16 GB/s | busbw 0.21 GB/s | checksum OK
+```
+
+Key points:
+
+- **Performance is identical to the host** (host runs: 6.5–6.9 s / 0.21–0.22 GB/s) — with `--network host` the container shares the host network stack, and gloo's data path is untouched;
+- **The environment contract still holds**, only the injection path detours through docker: `srun injects the task environment → docker client → -e forwarding → sh -c inside the container maps them into RANK/WORLD_SIZE/MASTER_ADDR`;
+- `--network host` is **required**, not an optimization: under bridge NAT the MASTER_ADDR rendezvous port listens inside the container and is unreachable from outside — the rendezvous fails outright. This is the standard practice for HPC containers.
+
+### 9.3 Differences vs host, analyzed
+
+**1. cgroups: containers sit outside Slurm's resource control (structural)**
+
+Two disjoint cgroup trees (measured — run a job and read the task's `/proc/<pid>/cgroup`):
+
+```
+Slurm task:    /system.slice/<node>_slurmstepd.scope/job_55/step_0/user/task_0   ← host processes live here
+docker container: /system.slice/docker-<id>.scope                                ← containers live here
+             (inside the container, /proc/self/cgroup shows 0::/ — it has its own cgroup namespace)
+```
+
+Behavioral verification (compare 7.4C): a 2G allocation inside `srun --mem=500M` — on the host the cgroup kills it cleanly (`OUT_OF_MEMORY`); **in the container the 2G allocation succeeds and the job COMPLETES**, while accounting still says `mem=500M` — **the books are now fiction**. The reason: Slurm's limits bind only its task (the docker CLI); the container's processes are children of dockerd, on a different tree; `--cpus-per-task` and cgroup.conf's Constrain* directives are equally void.
+
+**2. Accounting granularity: one more layer down**
+
+`56.0` is named **docker** — python is the container's process, the container is dockerd's process; Slurm cannot even see the process name. The same pattern as 7.3's `orted` and 8.2's `torchrun` — **the launcher is now nested three deep**.
+
+**3. Distribution model: from "shared filesystem" to "image"**
+
+Host form: the program lives on NFS (edit the file to update), the environment on the node (apt/pip); container form: **program + environment packaged together** — updating means rebuilding or re-pulling the image, one copy per node on local disk (1.42 GB × 3). The gain is environmental isolation and reproducibility (host torch and the image's torch can be different versions without interference); the cost is distribution, storage, and the loss of the two management boundaries above.
+
+**Closing**: containers change the **environment and its distribution**, not the rules of launching — srun still places one docker run per node (a variant of form ② in 8.4's table), the in-container program still consumes the environment contract, and the data plane still runs at 0.21 GB/s. Add one more column "containerized" to 8.4's table and the rule holds: **every layer you nest costs the outer layer a notch of management granularity** — this time the trade is environmental isolation.
+
+---
+
+[↑ Back to TOC](#top)
+
