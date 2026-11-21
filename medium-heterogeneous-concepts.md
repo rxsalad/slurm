@@ -1,7 +1,7 @@
 # 异构 Slurm 集群：关键原理与知识点 <a id="top"></a>
 
 > 本文记录**原理和知识点**；实际操作步骤、命令、实测结果见 [medium-heterogeneous.md](medium-heterogeneous.md)。
-> **前置阅读**：[medium-cgroup.md](medium-cgroup.md)（Linux cgroup 基础，与 Slurm 无关）。本文假设读者已读过它，不再解释 cgroup 的基本概念（层级、控制器、`cpuset` / `memory` / `devices`），只讲 Slurm 怎么用。
+> **前置阅读**：[cgroup-concepts.md](cgroup-concepts.md)（Linux cgroup 基础，与 Slurm 无关）。本文假设读者已读过它，不再解释 cgroup 的基本概念（层级、控制器、`cpuset` / `memory` / `devices`），只讲 Slurm 怎么用。
 > 环境：Slurm 23.11.4、Ubuntu 24.04、cgroup v2，集群 `rs-hpc`；"实测"均为 2026-11-15 的结果。
 
 <!-- toc:start -->
@@ -83,7 +83,7 @@
 
 | 章 | 内容 | 需要先看 |
 |---|---|---|
-| 前置 | [medium-cgroup.md](medium-cgroup.md)：cgroup 基础 | — |
+| 前置 | [cgroup-concepts.md](cgroup-concepts.md)：cgroup 基础 | — |
 | 1 | GRES：Slurm 怎么表示、申请、调度、记账一类资源 | — |
 | 2 | cgroup：Slurm 怎么用它限制 CPU、内存、GPU | 前置、1.3 |
 | 3 | GPU（NVIDIA / AMD）：设备文件、环境变量、隔离、`Cores=` | 1、2 |
@@ -394,7 +394,7 @@ AccountingStorageTRES=gres/gpu
 
 ### 2.1 Slurm 如何使用 cgroup：分工 <a id="s19"></a>
 
-cgroup 本身是内核的标准机制（基础见 [medium-cgroup.md](medium-cgroup.md)）。**Slurm 只是它的使用者**：调度器算好给作业哪些资源，`task/cgroup` 和 `proctrack/cgroup` 插件把结果写进 cgroup，之后由内核强制执行。
+cgroup 本身是内核的标准机制（基础见 [cgroup-concepts.md](cgroup-concepts.md)）。**Slurm 只是它的使用者**：调度器算好给作业哪些资源，`task/cgroup` 和 `proctrack/cgroup` 插件把结果写进 cgroup，之后由内核强制执行。
 
 **分工：谁选、谁限、谁绑**
 
@@ -412,7 +412,7 @@ cgroup 本身是内核的标准机制（基础见 [medium-cgroup.md](medium-cgro
 2. 往目录里写 `cpuset.cpus`、`memory.max`，并给设备白名单挂 eBPF 程序（对应关系见 2.3）；
 3. 把作业进程放进这棵树，作业结束后删掉目录。
 
-这些操作用的都是 medium-cgroup.md 里讲过的标准接口，不依赖 Slurm，手工也能做到（medium-cgroup.md 第 3 节）。
+这些操作用的都是 cgroup-concepts.md 里讲过的标准接口，不依赖 Slurm，手工也能做到（cgroup-concepts.md 第 3 节）。
 
 **Slurm 里不靠 cgroup 的部分**（它们是进程自己的属性，不是 cgroup 的限制）：
 
@@ -548,7 +548,7 @@ echo "srun 退出码=$?"
 
 设备的开/拒检查见 3.6 的表和 3.6.2 的命令；`bpftool` 要在计算节点上执行。
 
-不用 Slurm、手工用 cgroup 限制一个进程的例子见 [medium-cgroup.md](medium-cgroup.md) 第 3 节。
+不用 Slurm、手工用 cgroup 限制一个进程的例子见 [cgroup-concepts.md](cgroup-concepts.md) 第 3 节。
 
 [↑ 返回目录](#top)
 
@@ -627,7 +627,7 @@ Slurm 按分到的卡设置可见设备变量，由 `gres.conf` 的 `Flags` 控�
 
 ### 3.6 隔离靠 cgroup 设备控制（对两个厂商都有效） <a id="s33"></a>
 
-cgroup 的基础见 [medium-cgroup.md](medium-cgroup.md) 第 8 节（8.2 讲 GPU：cgroup 只管能不能访问，不管算力和显存用量），Slurm 对 cgroup 的整体用法见第 2 章。这里讲 GPU 这一块。
+cgroup 的基础见 [cgroup-concepts.md](cgroup-concepts.md) 第 8 节（8.2 讲 GPU：cgroup 只管能不能访问，不管算力和显存用量），Slurm 对 cgroup 的整体用法见第 2 章。这里讲 GPU 这一块。
 
 机制：`task/cgroup` 为作业创建 cgroup，`ConstrainDevices=yes` 时只放行**该作业分到的 GRES 设备文件**，GRES 列表里的其他设备一律拒绝 open。
 
@@ -986,7 +986,7 @@ NodeName=<node> Name=nic File=/dev/infiniband/uverbs1 Cores=0-79
 - **用 `File=` 指向 `/dev/infiniband/uverbsN` 时能否被 `ConstrainDevices` 正确放行 / 拒绝，没有找到权威资料确认**（社区）。需要在第一台 RDMA 机器上用真正的 `open` 验证（方法同 3.6）；同时要确认作业**需要的其他 RDMA 设备**（`rdma_cm`、`umad*`）没被一并拒绝，否则 `rdma_cm` 建连会失败。
 - **Slurm 没有内置"把分到的网卡写进 `NCCL_IB_HCA`"的机制**（官方文档未见）。用 GRES 分了网卡后，要让 NCCL 只用分到的卡，需要自己在 `TaskProlog` 里把 GRES 编号换成 `mlx5_N` 并导出 `NCCL_IB_HCA`；否则 NCCL 仍会看到并使用整机所有网卡（如果设备没被 cgroup 挡住）。
 - 维护成本高：网卡名、`uverbs` 编号与 `mlx5_N` 的对应关系要自己维护。所以业界更多选择"整机独占"。
-- **cgroup 本身对网卡能做什么**：除了 `devices`（设备文件），内核还有 `rdma` 控制器，限制每个 cgroup 的 RDMA 资源**个数**（HCA 句柄、对象），不限带宽；cgroup v2 没有网络带宽控制器（见 [medium-cgroup.md](medium-cgroup.md) 8.3）。Slurm 没有用到 `rdma` 控制器（官方文档未见，通用）。
+- **cgroup 本身对网卡能做什么**：除了 `devices`（设备文件），内核还有 `rdma` 控制器，限制每个 cgroup 的 RDMA 资源**个数**（HCA 句柄、对象），不限带宽；cgroup v2 没有网络带宽控制器（见 [cgroup-concepts.md](cgroup-concepts.md) 8.3）。Slurm 没有用到 `rdma` 控制器（官方文档未见，通用）。
 
 [↑ 返回目录](#top)
 
@@ -1167,7 +1167,7 @@ NodeName=<node> Name=nic File=/dev/infiniband/uverbs[4-7] Cores=32-63
 
 ### 6.1 问题的本质：cgroup 是进程的属性 <a id="s60"></a>
 
-第 2 章讲过（cgroup 基础见 [medium-cgroup.md](medium-cgroup.md)），Slurm 靠 cgroup 限制作业：`ConstrainCores`（核）、`ConstrainRAMSpace`（内存）、`ConstrainDevices`（GPU）。这些限制都**挂在进程所属的 cgroup 上**，只管这个 cgroup 里的进程。
+第 2 章讲过（cgroup 基础见 [cgroup-concepts.md](cgroup-concepts.md)），Slurm 靠 cgroup 限制作业：`ConstrainCores`（核）、`ConstrainRAMSpace`（内存）、`ConstrainDevices`（GPU）。这些限制都**挂在进程所属的 cgroup 上**，只管这个 cgroup 里的进程。
 
 容器是否受限，就看容器里的进程**属于哪个 cgroup**：
 
@@ -1331,7 +1331,7 @@ EOF
 
 **本目录文档**
 
-- [medium-cgroup.md](medium-cgroup.md)：cgroup 基础（前置阅读）
+- [cgroup-concepts.md](cgroup-concepts.md)：cgroup 基础（前置阅读）
 - [medium-heterogeneous.md](medium-heterogeneous.md)：本集群的操作步骤与实测
 
 **Slurm 官方文档**

@@ -18,7 +18,7 @@
 在自建 Slurm 集群 `rs-hpc` 的 AMD 节点（8×MI300X，2 个 NUMA）上，用 2 个进程、2 张 GPU 做 PyTorch `all_reduce`（RCCL），并保证 **GPU、CPU 核、内存在同一个 NUMA**。脚本和日志放在共享存储 `/mnt/ds`，用 root 运行。参照 [project2](basic-project2.md)（多节点 H100 的 all_reduce），这里只保留最小的内容：一个程序、一个作业脚本。
 
 - **状态**：2026-11-15 运行成功，作业 142、146 都 `COMPLETED`，`check` 全是 `OK`，NUMA 对齐检查 `OK`，结果见第 5 节；同时运行多个作业和 GPU 编号见第 6 节。
-- **相关文档**：cgroup 基础见 [medium-cgroup.md](medium-cgroup.md)；Slurm 怎么做 NUMA 对齐的原理见 [medium-heterogeneous-concepts.md](medium-heterogeneous-concepts.md) 第 4 章；集群与 PyTorch 环境见 [medium-heterogeneous.md](medium-heterogeneous.md)。
+- **相关文档**：cgroup 基础见 [cgroup-concepts.md](cgroup-concepts.md)；Slurm 怎么做 NUMA 对齐的原理见 [medium-heterogeneous-concepts.md](medium-heterogeneous-concepts.md) 第 4 章；集群与 PyTorch 环境见 [medium-heterogeneous.md](medium-heterogeneous.md)。
 - **文件位置**：源文件在 nuc 的 `/home/ubuntu/work/slurm/project10/`，运行副本在共享存储 `/mnt/ds/project10/`（head、AMD 节点都挂载了）。
 
 ## 1. 文件 <a id="s1"></a>
