@@ -2,10 +2,10 @@
 
 在 DigitalOcean Droplet 上从零搭建自管 Slurm 集群（head + CPU / GPU 计算节点），挂载共享存储，安装 PyTorch / MPI / Docker，并跑通、实测多机 PyTorch **AllReduce** 测试（gloo / NCCL / RCCL）的完整笔记与脚本——含一套 RoCE fabric 异构集群（AMD MI325x8 + NVIDIA B300x8）。每篇文档都按"可复现"标准写作：代码块按顺序执行即可得到同一套集群，实测结果和验证记录附在文内。
 
-- **环境**：Ubuntu 24.04、Slurm 23.11.4（apt 源）、MUNGE、cgroup v2、PyTorch 2.15、OpenMPI、Docker
+- **环境**：Ubuntu 24.04、Slurm 23.11.4（apt 源）、MUNGE、cgroup v2、PyTorch 2.15、OpenMPI、Docker、Pyxis+Enroot
 - **操作方式**：所有集群操作从一台操作机（nuc，即本仓库所在机器）通过 ssh 执行
 - **凭证约定**：`DIGITALOCEAN_ACCESS_TOKEN` 等凭证只放 `doctl` 登录态或环境变量，**不写进仓库里的任何文件**
-- **文档语言**：本仓库中英混合。**双语文档（中/英各一份，成对维护）**只有三对——`concepts`（总纲）、`basic-hpc`（CPU 集群手册）、`advanced-roce`（RoCE 集群手册），英文版统一加 `-en` 后缀；**其余全部文档（各集群手册、六份原理文档、项目文档）均为中文**。README 以语言区分：本文件中文，[README.md](README.md) 英文
+- **文档语言**：本仓库中英混合。**双语文档（中/英各一份，成对维护）**只有三对——`concepts`（总纲）、`basic-hpc`（CPU 集群手册）、`advanced-roce`（RoCE 集群手册），英文版统一加 `-en` 后缀；**其余全部文档（各集群手册、七份原理文档、项目文档）均为中文**。README 以语言区分：本文件中文，[README.md](README.md) 英文
 
 ## 目录
 
@@ -24,6 +24,7 @@
 | [medium-heterogeneous.md](medium-heterogeneous.md) | 跨区域 ATL1+SFO2+NYC2：CPU + NVIDIA H100 + AMD MI300X×8 | 跨区域、异构（AMD + NVIDIA）4 台。共享存储用 rclone mount（DO Spaces），含 MI300X contracted fleet 建机与 AMD 相关验证清单 |
 | [basic-hpc.md](basic-hpc.md) / [basic-hpc-en.md](basic-hpc-en.md)（中/英） | DO nyc2：1 head + 3 CPU | 无 GPU 管理负担的全链实验：NFS → OpenMPI → mpi4py → PMIx（原生客户端、与 Slurm 的 A/B）→ Slurm → srun/torchrun/mpirun 仲裁 → PyTorch 分布式 → 容器 |
 | [advanced-roce.md](advanced-roce.md) / [advanced-roce-en.md](advanced-roce-en.md)（中/英） | 跨区域 ATL1+SFO2：1 head + 1 CPU + 2×AMD MI325x8 + 2×NVIDIA B300x8 | **RoCE fabric 异构集群（6 台）**：rail-optimized fabric（手写 /24 与 DO metadata 两种形态）、Slurm（GRES/NUMA）、RDMA 必做项（memlock + PMIx）、16 GiB AllReduce 对照（fabric RDMA 163 vs eth1 3.4/1.5 GB/s）、同机并发、docker GPU+RDMA 透传调查（9→162 GB/s） |
+| [advanced-roce-2.md](advanced-roce-2.md) | 同一集群 | **RoCE 集群上的 Pyxis+Enroot 部署与验收**：enroot 4.2.1 + pyxis 0.24.0 安装（含构建坑）、`dockerd://` 镜像转换、docker 四要素逐项推翻、同实验 163.28 GB/s 零透传验收通过、核敏感性实测（32 核 -29%、80 核回满）、scancel/sacct 治理验证、坑 16-21 |
 
 ### 二、原理与笔记（为什么这么做）
 
@@ -35,6 +36,7 @@
 | [basic-concepts.md](basic-concepts.md) | 应用部署相关概念与实测笔记：gloo / NCCL 后端、网卡与环境变量（两个坑）、跨节点通信实测 |
 | [pmix-concepts.md](pmix-concepts.md) | PMIx：wire-up 问题、client/server 架构、PMI-1/2→PMIx、与 Slurm 的集成深浅、各启动器的变量对照 |
 | [rdma-concepts.md](rdma-concepts.md) | Slurm 如何管理 RDMA（IB/RoCE）：主流做法（整机独占 + NCCL 自选）、memlock 两级配置、NCCL 参数坑、拓扑感知调度（何时有益何时有害）、容器里的 RDMA（实测） |
+| [pyxis-enroot-concepts.md](pyxis-enroot-concepts.md) | Pyxis+Enroot 容器路线：容器只是文件系统（进程树内）、镜像为什么要转换（OCI 分层 vs squashfs）、SPANK、与 docker 的对照及实测验收、核敏感性 |
 
 ### 三、测试项目（代码 + 文档 + 实测日志）
 
@@ -48,7 +50,7 @@
 | [project2-2/](project2-2/) | [basic-project2-2.md](basic-project2-2.md) | MPI 体系发起任务（`mpirun` 与 `srun --mpi=pmix`），含最小 MPI 程序与负面测试 |
 | [project3/](project3/) | [basic-project3.md](basic-project3.md) | GPU 节点上的容器化 NCCL all_reduce（docker），含 Slurm 管不到容器的边界讨论 |
 | [project10/](project10/) | [medium-project10.md](medium-project10.md) | AMD 节点 2 张 GPU 的 AllReduce（RCCL），GPU / CPU 核 / 内存 NUMA 对齐 |
-| [advanced/hpc/](advanced/hpc/) | [advanced-roce.md](advanced-roce.md) 第 6–7 章 | 16 GiB AllReduce 全套（fabric RDMA / eth1 TCP / B300 对照）、同机并发脚本、docker 透传变体；`logs/` 精选 10 份证据日志（README 逐份对应章节） |
+| [advanced/hpc/](advanced/hpc/) | [advanced-roce.md](advanced-roce.md) 第 6–7 章 + [advanced-roce-2.md](advanced-roce-2.md) 第 4 章 | 16 GiB AllReduce 全套（fabric RDMA / eth1 TCP / B300 对照）、同机并发脚本、docker 透传与 pyxis 变体脚本；`logs/` 精选 13 份证据日志（README 逐份对应章节） |
 
 项目文档的通用用法：把脚本放到共享存储（NFS 或 rclone 挂载点）上，再登录 head 用 `sbatch` 提交；具体步骤见各文档"快速开始"一节。
 
