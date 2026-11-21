@@ -1,0 +1,1 @@
+[launcher=torchrun] torch gloo AllReduce 1GiB x 3 ranks: 6.595 s | algbw 0.16 GB/s | busbw 0.22 GB/s | checksum OK

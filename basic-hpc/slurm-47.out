@@ -1,0 +1,1 @@
+torch gloo AllReduce 1GiB x 3 ranks: 6.683 s | algbw 0.16 GB/s | busbw 0.21 GB/s | checksum OK
