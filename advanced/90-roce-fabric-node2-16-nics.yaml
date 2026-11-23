@@ -7,110 +7,110 @@ network:
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.52.104/24
+        - 192.168.52.102/24
       mtu: 4200
     eth3:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.53.104/24
+        - 192.168.53.102/24
       mtu: 4200
     eth4:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.54.104/24
+        - 192.168.54.102/24
       mtu: 4200
     eth5:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.55.104/24
+        - 192.168.55.102/24
       mtu: 4200
     eth6:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.56.104/24
+        - 192.168.56.102/24
       mtu: 4200
     eth7:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.57.104/24
+        - 192.168.57.102/24
       mtu: 4200
     eth8:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.58.104/24
+        - 192.168.58.102/24
       mtu: 4200
     eth9:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.59.104/24
+        - 192.168.59.102/24
       mtu: 4200
     eth10:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.60.104/24
+        - 192.168.60.102/24
       mtu: 4200
     eth11:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.61.104/24
+        - 192.168.61.102/24
       mtu: 4200
     eth12:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.62.104/24
+        - 192.168.62.102/24
       mtu: 4200
     eth13:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.63.104/24
+        - 192.168.63.102/24
       mtu: 4200
     eth14:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.64.104/24
+        - 192.168.64.102/24
       mtu: 4200
     eth15:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.65.104/24
+        - 192.168.65.102/24
       mtu: 4200
     eth16:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.66.104/24
+        - 192.168.66.102/24
       mtu: 4200
     eth17:
       dhcp4: false
       dhcp6: false
       link-local: []
       addresses:
-        - 192.168.67.104/24
+        - 192.168.67.102/24
       mtu: 4200
